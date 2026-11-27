@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-FILTER",
+  "hypothesis": "A breakout is more likely to persist in a broader upward price trend. The SMA filter might prevent fee-heavy countertrend entries and improve gross P&L. It can miss early reversals, and the added delay can erase gains. The hypothesis concerns the existing roughly 10-hour reversal channel, without fitting the SMA to 2025.",
+  "context": "One preregistered BTC/USD hourly Kraken spot replay from 2026-01-01 to 2026-04-01 UTC exclusive with the unchanged 20/10 parent. Full real-hour coverage and 201 warm-up rows, $1,000 wallets, $100 stake, 0.8% per fill and 10 bp adverse-price overlay. No stacking or final holdout.",
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1767225600-1775001600 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20/10 plus strict current closed close > 200-candle simple mean of closed closes, inclusive of decision close; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "outcome": "REJECT. 17 natural closes. Child versus parent gross USD +5.88 vs +4.45. Stressed net USD -24.78 vs -42.39, passive -23.91, cash 0.00. The SMA200 filter cut fills from 52 to 34 and reduced fees by $14.39. Gross improvement was only $1.43. Under stress it lagged matched passive and flat cash.",
+  "untested": "Historical spread, depth and slippage were unmeasured. One short single-market interval cannot establish performance across regimes, venues or prospective observations.",
+  "evidence": {
+    "path": "research/experiments/breakout-followup-filter.json",
+    "sha256": "af000c1a5c58948ef09aa284e7fd43f40adac7052bca7e5835955dbf9dcef03a"
+  },
+  "next_change": "Pause breakout parameter testing. Keep the holdout sealed. Evaluate a new mechanism only if new independent data or diagnostic evidence addresses the gross advantage and cost hurdle.",
+  "acceptance": "Preregister one rule and fresh UTC data before scoring. Require positive gross above its fixed parent and positive stressed net above cash and matched passive with adequate natural closes and no deterioration in marked drawdown."
+}

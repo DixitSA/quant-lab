@@ -1,5 +1,19 @@
 # Kraken spot strategy scorecard
 
+## Breakout regime and exit tests
+
+Three changes were frozen at `7a9abaf` before any new score was opened. Each was compared to the original 20-hour entry and 10-hour exit in its own previously unscored BTC/USD window. All scheduled hourly candles were present. Each wallet started at $1,000 with a fixed $100 stake. Stress includes a 0.8% fee per fill plus a 0.10% adverse price adjustment per side. Returns below are dollar P&L. [Fill autopsy](breakout-fill-autopsy.md) · [Preregistration](../hypotheses/breakout-followup.json)
+
+| Change and 2026 dates (UTC, exclusive end) | Trades | Parent gross | Variant gross | Parent stressed net | Variant stressed net | Passive stressed net | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Close above SMA200, Jan 1–Apr 1 | 17 | +$4.45 | +$5.88 | −$42.39 | −$24.78 | −$23.91 | Reject |
+| Trailing 3× ATR14 exit, Apr 1–May 16 | 19 | +$0.57 | +$0.66 | −$31.84 | −$33.55 | +$13.91 | Reject |
+| Exit after 48 hours, May 16–Jul 1 | 10 | −$3.02 | −$1.20 | −$20.99 | −$19.19 | −$27.55 | Reject |
+
+Cash returned $0 throughout. The SMA and ATR modifications added $1.43 and $0.09 of gross P&L respectively to already gross-positive controls. Each variant failed the frozen after-cost criteria. The exit trials changed which subsequent signals could fill when the wallet was occupied. Cross-row comparisons include different market periods. The prospective holdout remains unused. [SMA200](breakout-followup-filter.json) · [ATR exit](breakout-followup-atr.json) · [48-hour exit](breakout-followup-time.json)
+
+As a post-run sensitivity, holding the native quantities, fills and 0.10% price stress fixed and substituting a hypothetical 0.10% fee per fill gives −$0.93 for SMA200, −$6.94 for ATR and −$5.20 for 48 hours. This changes only the fee charged on each stressed fill. The account fee tier is unknown and the original gate used the preregistered 0.8% fee.
+
 ## Paired breakout study
 
 The latest experiment changed the breakout entry window and retained the same 10-hour exit. Both variants ran on each identical sample. All rows below include 0.8% modeled fees per fill. Validation combines trades across four separately funded segments. Its return denominator is $4,000 and its drawdown is the worst segment's hourly peak-to-trough decline.

@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-ATR",
+  "hypothesis": "A range-scaled ratchet might let persistent breakouts run through ordinary noise while closing when the reversal exceeds a recent volatility allowance. A ratchet can lock in too little in a sharp reversal or exit too early after a one-bar spike. The effect should appear in post-entry gross P&L rather than an improved entry filter.",
+  "context": "One preregistered BTC/USD hourly Kraken spot replay from 2026-04-01 to 2026-05-16 UTC exclusive with the unchanged 20/10 parent. Full real-hour coverage and 201 warm-up rows, $1,000 wallets, $100 stake, 0.8% per fill and 10 bp adverse-price overlay. No stacking or final holdout.",
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1775001600-1778889600 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20-hour entry with 10-hour channel exit replaced by a monotone 3 x Wilder ATR14 closed-candle ratchet; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "outcome": "REJECT. 19 natural closes. Child versus parent gross USD +0.66 vs +0.57. Stressed net USD -33.55 vs -31.84, passive +13.91, cash 0.00. The ATR ratchet increased fills from 36 to 38. Its roughly $0.09 gross advantage was smaller than the incremental modeled cost, and its stressed drawdown and loss exceeded its parent. Matched passive gained money.",
+  "untested": "Historical spread, depth and slippage were unmeasured. One short single-market interval cannot establish performance across regimes, venues or prospective observations.",
+  "evidence": {
+    "path": "research/experiments/breakout-followup-atr.json",
+    "sha256": "cb1fd5eadafbf9226189d2f29ff47bc2d0228a6766601d0dcd26012e500fe183"
+  },
+  "next_change": "Pause breakout parameter testing. Keep the holdout sealed. Evaluate a new mechanism only if new independent data or diagnostic evidence addresses the gross advantage and cost hurdle.",
+  "acceptance": "Preregister one rule and fresh UTC data before scoring. Require positive gross above its fixed parent and positive stressed net above cash and matched passive with adequate natural closes and no deterioration in marked drawdown."
+}

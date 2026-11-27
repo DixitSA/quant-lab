@@ -31,11 +31,26 @@
     },
     {
       "id": "P2-breakout-attribution",
-      "status": "queued",
+      "status": "done",
       "role": "quantitative-research",
+      "evidence": "research/experiments/breakout-fill-autopsy.json",
       "inputs": ["research/hypotheses/donchian-family.md", "research/hypotheses/donchian-entry-72-amendment-1.json"],
       "budget": "One descriptive review of existing fills, zero new strategy variants or parameter searches.",
       "acceptance": "Reconcile gross price P&L, trading costs and the payoff of trades kept or skipped by the longer breakout rule using only already observed segments. Pair overlapping trades explicitly. Record whether an independently testable mechanism remains. Close the family if the evidence cannot motivate a fresh hypothesis. Treat the reviewed dates as exploratory for every successor."
+    },
+    {
+      "id": "P2-breakout-followups",
+      "status": "done",
+      "role": "backtesting",
+      "evidence": ["research/experiments/breakout-followup-filter.json", "research/experiments/breakout-followup-atr.json", "research/experiments/breakout-followup-time.json"],
+      "decision": "Reject all three changes. Pause new breakout tuning. The slight gross improvement for two variants did not pay transaction costs. Preserve current paper versions and reserve future data."
+    },
+    {
+      "id": "P2-spot-volatility-regime",
+      "status": "queued",
+      "role": "quantitative-research",
+      "budget": "One independently testable spot-or-cash hypothesis. No parameter sweep.",
+      "acceptance": "State why a volatility regime should alter future returns or downside risk after costs. Specify a lagged, observable state, a matched passive exposure benchmark, turnover, a falsification rule and fresh chronological checks before requesting implementation. Record the negative case if no mechanism is justified."
     }
   ]
 }
