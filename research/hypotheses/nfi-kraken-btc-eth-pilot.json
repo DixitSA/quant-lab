@@ -1,0 +1,11 @@
+{
+  "hypothesis_id": "NFI-KRAKEN-BTC-ETH-PILOT",
+  "trial": {
+    "dataset": "Kraken BTC/USDT and ETH/USDT spot OHLCV in ten normalized Feather files: 7eefc0d95bb67c2a28d9410cb3d2cde4f2e31535286029e0a0e4bf53e9e166fb",
+    "window": "2026-07-09T00:00:00Z through 2026-10-01T00:00:00Z exclusive; retrospective only, with 710 pre-roll intervals per timeframe and no holdout access",
+    "strategy": "NostalgiaForInfinityX8 v18.0.322, upstream commit 923dd84fb575ce45879a7ac0355282051212303b, SHA-256 cdde45d5b5a2d1c3de23922182801dfd2f51e4833822fd95b721258a9606a09c",
+    "execution": "Offline Freqtrade 2026.10, Kraken long-only spot, $10,000 USDT, 6 slots, unlimited stake, 0.99 tradable ratio, Tier 1 taker fee 0.008 per fill, no spread/slippage, cache none. Config SHA-256 6ff4640c5548a72a4b110d2cfc36d5c028c6e876f9f0d84a61eb537eed37bddb. Market AssetPairs snapshot SHA-256 28a068ed4cad27f4e787184fd21d32906443101b844b8509ce7cd00c5b38a3fe."
+  },
+  "reason": "Test feasibility and measure the fixed strategy on the requested restricted pair set, using public closed candles and precomputed cash and buy-and-hold comparators.",
+  "acceptance": "Run at most one exploratory historical evaluation after independent callback/boundary review. Export finite trade and equity results and reconcile held positions, trade count and P&L. Reject totals as decision-quality if any entry, adjustment or exit filled on a zero-volume archive interval; report its count. Keep the holdout closed and exclude results from promotion."
+}
