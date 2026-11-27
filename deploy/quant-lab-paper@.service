@@ -1,0 +1,18 @@
+[Unit]
+Description=Quant Lab guarded paper challenger (%i)
+
+[Service]
+Type=exec
+WorkingDirectory=%h/quant-lab
+ExecCondition=/usr/bin/test %i != BtcTrend
+ExecStart=%h/quant-lab/.venv/bin/python -B %h/quant-lab/scripts/paper.py --strategy %i
+UMask=0077
+NoNewPrivileges=yes
+KillSignal=SIGINT
+TimeoutStopSec=30s
+Restart=on-failure
+RestartSec=30s
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=default.target

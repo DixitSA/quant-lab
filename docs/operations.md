@@ -18,7 +18,7 @@ timedatectl status
 loginctl show-user "$USER" -p Linger
 uv sync --locked
 install -d -m 0700 "$HOME/.config/systemd/user"
-install -m 0644 deploy/quant-lab-paper.service deploy/quant-lab-report.service \
+install -m 0644 deploy/quant-lab-paper.service deploy/quant-lab-paper@.service deploy/quant-lab-report.service \
   deploy/quant-lab-report.timer "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
 systemctl --user enable --now quant-lab-paper.service
@@ -28,15 +28,30 @@ journalctl --user -u quant-lab-paper.service -n 60
 
 Wait for the first RUNNING heartbeat before judging the health check. Stop paper with `systemctl --user stop quant-lab-paper.service`. The next start uses the existing native ledger. The timer can report the latest persisted state while the worker is stopped.
 
+### Parallel paper comparison
+
+`BtcTrend` remains in `state/` under `quant-lab-paper.service`. The two challenger instances use the same guarded hourly Kraken BTC/USD spot settings. Each starts with its own simulated $1,000 wallet and keeps its own database, process lock, logs and heartbeat in `state/lanes/DonchianBreakout/` or `state/lanes/BandReversion/`.
+
+```sh
+systemctl --user enable --now quant-lab-paper@DonchianBreakout.service quant-lab-paper@BandReversion.service
+systemctl --user status quant-lab-paper.service 'quant-lab-paper@*.service'
+.venv/bin/python -B scripts/paper.py --strategy DonchianBreakout --health
+.venv/bin/python -B scripts/paper.py --strategy BandReversion --health
+```
+
+Stop or restart a challenger by its exact unit name. Leave its state directory in place to resume the same simulation. `--strategy` accepts exactly `BtcTrend`, `DonchianBreakout` and `BandReversion`. The default command and Compose worker run `BtcTrend`.
+
 ### Daily private Telegram report
 
-The notifier is a separate one-shot service. It reads the paper ledger and heartbeat locally and sends one report at 09:00 New York time, including daylight-saving changes. You can preview it without credentials.
+The notifier is a separate one-shot service. It reads all three paper ledgers and heartbeats locally and sends one digest at 09:00 New York time, including daylight-saving changes. It lists closed trades and realized USD P&L for the preceding UTC day, plus current positions and heartbeat for each wallet. Ledger start dates identify partial first days. Runtime gaps during the report day are unverified. You can preview the digest without credentials.
 
 ```sh
 cd "$HOME/quant-lab"
-.venv/bin/python -B scripts/daily_report.py --state-dir state
+.venv/bin/python -B scripts/daily_report.py --state-dir state --all-strategies
 systemd-analyze calendar '*-*-* 09:00:00 America/New_York'
 ```
+
+Omit `--all-strategies` to inspect a single ledger at the supplied directory.
 
 On the current Ubuntu host, the private destination from the existing XLTD digest is already provisioned. The two report credential files have mode 0600. To rotate, update them locally and start the report service once. The existing XLTD sender uses its own configuration. Use its configured destination without starting a second Telegram listener.
 
@@ -120,7 +135,7 @@ Stop the simulation with `docker compose stop paper`. A normal `docker compose d
 
 ## Backup and recovery drill
 
-1. Stop the worker and confirm it exited before copying. Back up the entire native `state/` directory or Compose volume including SQLite sidecars. Preserve the strategy/config commit, dependency lock or image digest, and export each historical manifest separately using `python scripts/market_data.py archive MANIFEST_PATH ARCHIVE.zip`.
+1. Stop each worker whose ledger you will copy and confirm it exited. Back up the entire native `state/` directory, including the challenger directories under `state/lanes/`, or the Compose volume. Include SQLite sidecars. Preserve the strategy/config commit, dependency lock or image digest, and export each historical manifest separately using `python scripts/market_data.py archive MANIFEST_PATH ARCHIVE.zip`.
 2. For a stopped Compose service on Ubuntu, use a dated archive outside the repository. The helper runs the pinned image as the same service user. Run in a shell with adequate disk space.
 
    ```sh

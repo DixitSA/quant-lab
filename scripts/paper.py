@@ -10,6 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/paper.json"
+BASELINE = "BtcTrend"
+STRATEGIES = (BASELINE, "DonchianBreakout", "BandReversion")
 EXCHANGE = {
     "name": "kraken",
     "key": "",
@@ -39,12 +41,24 @@ def check_config(config: dict, env: dict) -> None:
     if config["force_entry_enable"] is not False:
         raise ValueError("Paper requires disabled force entries.")
     if (
-        config["strategy"] != "BtcTrend" or config["timeframe"] != "1h"
+        config["strategy"] != BASELINE or config["timeframe"] != "1h"
         or config["db_url"] != "sqlite:///paper.sqlite" or config["fee"] != 0.008
         or config["stake_currency"] != "USD" or config["max_open_trades"] != 1
         or config["pairlists"] != [{"method": "StaticPairList"}]
     ):
         raise ValueError("Paper requires BtcTrend, hourly candles, the local SQLite store and the fixed fee.")
+
+
+def strategy_state(base: Path, strategy: str) -> Path:
+    if strategy not in STRATEGIES:
+        raise ValueError("Paper strategy is outside the approved roster.")
+    if strategy == BASELINE:
+        return base
+    lane = Path("lanes") / strategy
+    state = base / lane
+    if state.resolve() != base.resolve() / lane:
+        raise ValueError("Challenger state must be kept in its designated directory.")
+    return state
 
 
 def check_health(state: Path) -> bool:
@@ -66,9 +80,15 @@ def check_health(state: Path) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start or check the paper-only BTC/USD worker.")
     parser.add_argument("--health", action="store_true", help="Check the latest running heartbeat.")
+    parser.add_argument("--strategy", choices=STRATEGIES, default=BASELINE, help="Select an approved strategy.")
     parser.add_argument("--container", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    state = Path("/freqtrade/user_data") if args.container else ROOT / "state"
+    if args.container and args.strategy != BASELINE:
+        parser.error("The Compose worker supports BtcTrend only.")
+    try:
+        state = strategy_state(Path("/freqtrade/user_data") if args.container else ROOT / "state", args.strategy)
+    except (OSError, RuntimeError, ValueError) as error:
+        parser.exit(2, f"Paper state refused: {error}\n")
     if args.health:
         healthy = check_health(state)
         print("Paper heartbeat is current." if healthy else "Paper heartbeat is missing or stale.")
@@ -78,10 +98,11 @@ def main() -> None:
         check_config(config, os.environ)
     except (OSError, ValueError) as error:
         parser.exit(2, f"Paper launch refused: {error}\n")
+    config["strategy"] = args.strategy
 
     from freqtrade.main import main as freqtrade_main
 
-    state.mkdir(exist_ok=True)
+    state.mkdir(parents=True, exist_ok=True)
     os.chdir(state)
     lock = sqlite3.connect(state / "paper.lock", timeout=0, isolation_level=None)
     try:

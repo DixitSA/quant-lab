@@ -9,6 +9,23 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from scripts import daily_report
+from scripts.paper import strategy_state
+
+
+def create_ledger(state, trades, started=None):
+    state.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(state / "paper.sqlite")) as ledger, ledger:
+        ledger.execute(
+            "CREATE TABLE trades (id INTEGER PRIMARY KEY, is_open INTEGER, close_date TEXT, "
+            "close_profit_abs REAL, pair TEXT, amount REAL, stake_amount REAL)"
+        )
+        ledger.executemany(
+            "INSERT INTO trades (is_open, close_date, close_profit_abs, pair, amount, stake_amount) "
+            "VALUES (?, ?, ?, 'BTC/USD', ?, 100)", trades,
+        )
+        if started:
+            ledger.execute("CREATE TABLE KeyValueStore (id INTEGER PRIMARY KEY, key TEXT, datetime_value TEXT)")
+            ledger.execute("INSERT INTO KeyValueStore VALUES (1, 'bot_start_time', ?)", (started,))
 
 
 class DailyReportTest(unittest.TestCase):
@@ -16,23 +33,14 @@ class DailyReportTest(unittest.TestCase):
         with TemporaryDirectory() as directory:
             state = Path(directory)
             database = state / "paper.sqlite"
-            with closing(sqlite3.connect(database)) as ledger, ledger:
-                ledger.execute(
-                    "CREATE TABLE trades (id INTEGER PRIMARY KEY, is_open INTEGER, close_date TEXT, "
-                    "close_profit_abs REAL, pair TEXT, amount REAL, stake_amount REAL)"
-                )
-                ledger.executemany(
-                    "INSERT INTO trades (is_open, close_date, close_profit_abs, pair, amount, stake_amount) "
-                    "VALUES (?, ?, ?, 'BTC/USD', ?, 100)",
-                    [
-                        (0, "2026-11-25 23:59:59.999999", 50, 0),
-                        (0, "2026-11-26 00:00:00.000000", 3.25, 0),
-                        (0, "2026-11-26 23:59:59.999999", -4.5, 0),
-                        (0, "2026-11-27 00:00:00.000000", 50, 0),
-                        (1, None, None, 0.00125),
-                        (1, None, None, 0),
-                    ],
-                )
+            create_ledger(state, [
+                (0, "2026-11-25 23:59:59.999999", 50, 0),
+                (0, "2026-11-26 00:00:00.000000", 3.25, 0),
+                (0, "2026-11-26 23:59:59.999999", -4.5, 0),
+                (0, "2026-11-27 00:00:00.000000", 50, 0),
+                (1, None, None, 0.00125),
+                (1, None, None, 0),
+            ])
             now = datetime.now()
             (state / "paper.started").write_text(str(now.timestamp() - 1), encoding="ascii")
             (state / "paper.log").write_text(
@@ -55,6 +63,46 @@ class DailyReportTest(unittest.TestCase):
             incomplete = daily_report.build_report(state, date(2026, 11, 27))
             self.assertIn("Closed trades: 2", incomplete)
             self.assertIn("Realized P&L is unavailable", incomplete)
+
+    def test_digest_keeps_coverage_health_and_pnl_separate_and_sends_once(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory) / "state"
+            breakout = strategy_state(base, "DonchianBreakout")
+            reversion = strategy_state(base, "BandReversion")
+            today = date(2026, 11, 27)
+            create_ledger(base, [(0, "2026-11-26 01:00:00", 1, 0)], "2026-11-25 10:00:00.000000")
+            create_ledger(
+                breakout, [(0, "2026-11-26 22:00:00", -4, 0), (1, None, None, 0.001)],
+                "2026-11-26 20:00:00.000000",
+            )
+            with patch.object(daily_report, "check_health", side_effect=lambda state: state == base):
+                title, baseline_section, breakout_section, reversion_section = daily_report.build_digest(base, today).split("\n\n")
+            self.assertIn("2026-11-26 UTC", title)
+            self.assertIn("Uptime during the report day is unverified", title)
+            self.assertIn("BtcTrend\nPaper heartbeat is current", baseline_section)
+            self.assertIn("Coverage: ledger began 2026-11-25", baseline_section)
+            self.assertIn("Realized P&L: 1.00 USD", baseline_section)
+            self.assertIn("Open positions now: 0", baseline_section)
+            self.assertIn("DonchianBreakout\nALERT: Paper heartbeat is missing or stale", breakout_section)
+            self.assertIn("Coverage: partial first day from 2026-11-26 20:00:00 UTC", breakout_section)
+            self.assertIn("Closed trades: 1", breakout_section)
+            self.assertIn("Realized P&L: -4.00 USD", breakout_section)
+            self.assertIn("Open positions now: 1", breakout_section)
+            self.assertIn("Coverage: ledger unavailable", reversion_section)
+            self.assertIn("Trade counts, realized P&L and open positions are unknown", reversion_section)
+            self.assertFalse(reversion.exists())
+            create_ledger(reversion, [], "2026-11-27 00:05:00.000000")
+            self.assertIn("Coverage: wallet began after the report day", daily_report.build_digest(base, today))
+
+            with (
+                patch("sys.argv", ["daily_report", "--all-strategies", "--state-dir", str(base), "--send"]),
+                patch.object(daily_report, "send_telegram") as sender,
+                redirect_stdout(io.StringIO()),
+            ):
+                daily_report.main()
+            sender.assert_called_once()
+            for strategy in ("BtcTrend", "DonchianBreakout", "BandReversion"):
+                self.assertIn(f"\n\n{strategy}\n", sender.call_args.args[0])
 
     def test_preview_alerts_when_state_is_missing_without_sending(self):
         with TemporaryDirectory() as directory, redirect_stdout(io.StringIO()) as output:

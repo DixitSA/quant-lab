@@ -10,19 +10,37 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 if __package__:
-    from .paper import ROOT, check_health
+    from .paper import ROOT, STRATEGIES, check_health, strategy_state
 else:
-    from paper import ROOT, check_health
+    from paper import ROOT, STRATEGIES, check_health, strategy_state
 
 
 SECRET_DIR = Path("/run/secrets")
 
 
-def build_report(state: Path, today: date) -> str:
+def ledger_coverage(ledger: sqlite3.Connection, report_day: date, today: date) -> str:
+    try:
+        row = ledger.execute(
+            "SELECT datetime_value FROM KeyValueStore WHERE key = 'bot_start_time' ORDER BY id LIMIT 1"
+        ).fetchone()
+        recorded = datetime.fromisoformat(row[0]) if row and row[0] else None
+    except (sqlite3.Error, TypeError, ValueError):
+        recorded = None
+    if recorded is None:
+        return "Coverage: ledger start unknown."
+    started = recorded.astimezone(UTC) if recorded.tzinfo else recorded.replace(tzinfo=UTC)
+    stamp = f"{started:%Y-%m-%d %H:%M:%S} UTC"
+    if started.date() >= today:
+        return f"Coverage: wallet began after the report day ({stamp})."
+    if started.date() == report_day and started.time() != datetime.min.time():
+        return f"Coverage: partial first day from {stamp}."
+    return f"Coverage: ledger began {stamp}."
+
+
+def report_lines(state: Path, today: date, *, include_coverage: bool = False) -> list[str]:
     report_day = today - timedelta(days=1)
-    lines = [f"Quant Lab paper report for {report_day} UTC"]
     healthy = check_health(state)
-    lines.append("Paper heartbeat is current." if healthy else "ALERT: Paper heartbeat is missing or stale.")
+    lines = ["Paper heartbeat is current." if healthy else "ALERT: Paper heartbeat is missing or stale."]
 
     database = (state / "paper.sqlite").absolute().as_uri() + "?mode=ro"
     try:
@@ -39,9 +57,13 @@ def build_report(state: Path, today: date) -> str:
             positions = ledger.execute(
                 "SELECT pair, amount, stake_amount FROM trades WHERE is_open = 1 AND amount > 0 ORDER BY id"
             ).fetchall()
+            if include_coverage:
+                lines.append(ledger_coverage(ledger, report_day, today))
     except sqlite3.Error:
+        if include_coverage:
+            lines.append("Coverage: ledger unavailable.")
         lines.append("ALERT: Paper ledger is unavailable. Trade counts, realized P&L and open positions are unknown.")
-        return "\n".join(lines)
+        return lines
 
     lines.append(f"Closed trades: {closed}")
     if not closed:
@@ -54,6 +76,27 @@ def build_report(state: Path, today: date) -> str:
     for pair, amount, stake in positions:
         base = pair.partition("/")[0]
         lines.append(f"{pair} · {amount:.8f} {base} · {stake:.2f} USD stake")
+    return lines
+
+
+def build_report(state: Path, today: date) -> str:
+    title = f"Quant Lab paper report for {today - timedelta(days=1)} UTC"
+    return "\n".join([title, *report_lines(state, today)])
+
+
+def build_digest(base: Path, today: date) -> str:
+    lines = [
+        f"Quant Lab paper comparison for {today - timedelta(days=1)} UTC",
+        "Independent simulated wallets. Ledger dates show record coverage. Uptime during the report day is unverified.",
+    ]
+    for strategy in STRATEGIES:
+        lines.extend(["", strategy])
+        try:
+            state = strategy_state(base, strategy)
+        except (OSError, RuntimeError, ValueError):
+            lines.append("ALERT: Paper state unavailable. Coverage, heartbeat and trade figures are unknown.")
+        else:
+            lines.extend(report_lines(state, today, include_coverage=True))
     return "\n".join(lines)
 
 
@@ -86,10 +129,12 @@ def send_telegram(message: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Report paper trades for the preceding UTC calendar day.")
     parser.add_argument("--state-dir", type=Path, default=ROOT / "state", help="Directory with paper ledger and logs.")
+    parser.add_argument("--all-strategies", action="store_true", help="Report the full roster under the native state directory.")
     parser.add_argument("--send", action="store_true", help="Send to Telegram using credential files.")
     args = parser.parse_args()
 
-    message = build_report(args.state_dir, datetime.now(UTC).date())
+    today = datetime.now(UTC).date()
+    message = (build_digest if args.all_strategies else build_report)(args.state_dir, today)
     if args.send:
         try:
             send_telegram(message)
