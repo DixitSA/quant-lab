@@ -13,6 +13,12 @@ The latest experiment changed the breakout entry window and retained the same 10
 
 The extra 10 bp of adverse execution on each side brought the validation returns to −5.30% for the parent, −2.19% for the challenger and −0.13% for a $100 BTC holding plus cash. The challenger lost $1.30 on its simulated fills before costs, then incurred $76.79 of fees and $9.60 of adverse price adjustments. It was rejected. The timestamp-only amendment retained 6,448 of 8,760 validation hours. The 2024 diagnostic used fixed rules, the 2025 validation was preregistered, and a final independent holdout remains unused. [Audited comparison](donchian-entry-72-amendment-1.json)
 
+### Coverage and costs
+
+The 2025 breakout archive contains 8,751 of 8,760 hourly opens. Nine hours are absent, in January, August and November. The single-contiguous-segment rule and its warm-up excluded another 2,303 observed hours, leaving 6,448 scored hours (73.6%). Entire stretches either side of gaps fell outside the comparison. If outages or the omitted stretches coincide with particular market conditions, the return and risk estimates can change. The study did not establish the direction of that bias. [Frozen source clock](../hypotheses/iteration-data.json) · [Segment selection](../hypotheses/donchian-entry-72-amendment-1.json)
+
+The 0.8% per side was a flat fee assumption for market orders. On November 27, 2026 Kraken Pro listed 0.40% maker and 0.80% taker for its Tier 1 standard spot schedule. Kraken changed its schedule in July 2026, so applying today's rate to earlier years tests current cost economics. The account's actual tier and historical fees have not been verified. The additional 0.10% each side in the stressed result is a separate adverse price assumption. The runner holds the simulated fills fixed when calculating that sensitivity. [Kraken Pro fees](https://www.kraken.com/pro/fees) · [Effective date](https://support.kraken.com/articles/cross-platform-fee-tier-changes)
+
 ## Earlier feasibility runs
 
 The three hourly BTC/USD strategies lost money after modeled fees in the same historical smoke test. Donchian 20/10 lost the least and had the smallest marked drawdown of the three. In a separate two-pair pilot, NFI closed one profitable BTC/USDT trade and trailed its passive BTC/ETH basket.
