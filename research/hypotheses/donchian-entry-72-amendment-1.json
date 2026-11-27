@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "DONCHIAN-ENTRY-72-AMENDMENT-1",
+  "preregistered_at_utc": "2026-11-27T08:11:00+00:00",
+  "original": {
+    "path": "research/hypotheses/donchian-entry-72.json",
+    "committed_revision": "c04058f",
+    "sha256_lf": "3b6a2f923ccb76d7c3d0774e0f56b64d2397d4fa96eb4be16d36abb235b3688a",
+    "data_gate_decision": "INCONCLUSIVE",
+    "reason": "The official Kraken XBTUSD archive has 20 absent UTC hourly opens in six runs, including gaps in three validation quarters. The original full-calendar requirement fails before replay."
+  },
+  "trial": {
+    "dataset": "Kraken XBTUSD official 60-minute OHLCVT archive; manifest SHA-256 LF c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5; Feather SHA-256 6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66",
+    "window": "2024 UTC diagnostic; 2025 UTC Q1, Q2, Q3, Q4 validation. Within each nominal fold, select the longest contiguous complete segment after reserving 73 earlier real consecutive warm-up bars. Earliest start breaks ties. All 2026 and prospective holdout excluded.",
+    "strategy": "DonchianBreakout 75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc; Donchian72 51966259c905ff75a12629486849a4b6c2d5822b4f6f5a201f4e6663353e3460",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; configs/paper.json normalized SHA-256 367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee 0.008 per fill and fixed-order adverse price stress 0.001 per side"
+  },
+  "reason": "The original protocol treated any missing timestamp as inconclusive and neither strategy has been replayed. This amendment fixes a deterministic, timestamp-only segment rule for a separate shortened-fold evaluation. It preserves real OHLCV and fresh paired wallets while accepting reduced calendar coverage.",
+  "acceptance": "PASS requires four audited paired validation segments, positive stressed aggregate child P&L exceeding the parent and matched passive, strict stressed outperformance of the parent in at least 3 of 4 segments, at least 20 child closes excluding forced exits, strictly lower aggregate fee-only child turnover, and worst stressed marked drawdown no worse than parent. A missing segment, failed validation audit or too few closes is INCONCLUSIVE. Other failed performance hurdles mean REJECT.",
+  "frozen_data": {
+    "manifest_path": "research/hypotheses/iteration-data.json",
+    "manifest_sha256_lf": "c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5",
+    "feather_sha256": "6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66"
+  },
+  "segment_selection": "Discover all maximal runs of consecutive real UTC hour opens from the frozen input, using timestamps only. For each run overlapping a nominal fold, first decision is the later of nominal start or run start plus 73 hours. Last decision candle open is earlier than nominal end and within that contiguous run. Keep candidates with at least three retained in-fold candles. Select the maximum count of executable hourly opens after excluding the first decision candle, then earliest first decision as tie-break. Warm-up may precede nominal start or occupy otherwise excluded hours in the fold. Use only that segment and its exact 73 real preceding rows. Apply original ordinary and forced exit rules using the retained final candle. Report nominal and retained boundaries, gap timestamps, retained and excluded hours, and time coverage. No imputation.",
+  "frozen_split_utc": {
+    "2024-diagnostic": {"start": "2024-04-17T10:00:00+00:00", "end_exclusive": "2025-01-01T00:00:00+00:00", "retained_hours": 6206, "excluded_hours": 2578},
+    "2025-Q1": {"start": "2025-01-28T19:00:00+00:00", "end_exclusive": "2025-04-01T00:00:00+00:00", "retained_hours": 1493, "excluded_hours": 667},
+    "2025-Q2": {"start": "2025-04-01T00:00:00+00:00", "end_exclusive": "2025-07-01T00:00:00+00:00", "retained_hours": 2184, "excluded_hours": 0},
+    "2025-Q3": {"start": "2025-07-01T00:00:00+00:00", "end_exclusive": "2025-08-28T09:00:00+00:00", "retained_hours": 1401, "excluded_hours": 807},
+    "2025-Q4": {"start": "2025-11-04T22:00:00+00:00", "end_exclusive": "2026-01-01T00:00:00+00:00", "retained_hours": 1370, "excluded_hours": 838}
+  },
+  "scope": "Only the selected contiguous segments are evaluated. This is an equal-budget sum over independent segments of unequal length. The result cannot establish full-quarter performance. The 2024 segment is diagnostic only. The original 2025 calendar protocol remains inconclusive.",
+  "unchanged": "All strategy, capital, stop, stake, risk metrics, cost, comparison and holdout rules in the original protocol still apply to the selected complete segments. One candidate and five paired engine invocations if coverage permits."
+}
