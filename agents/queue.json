@@ -16,15 +16,26 @@
     },
     {
       "id": "P2-archive",
-      "status": "queued",
+      "status": "done",
       "role": "data-engineering",
+      "evidence": "research/hypotheses/iteration-data.json",
       "acceptance": "Freeze a longer Kraken historical archive with source checksum, trading-pair coverage, UTC gap policy and reproducible replay."
     },
     {
       "id": "P2-preregister",
+      "status": "partial",
+      "role": "quantitative-research",
+      "evidence": "research/hypotheses/donchian-entry-72.json",
+      "remaining": "For a challenger that earns independent confirmation, freeze a specific prospective holdout and single-use decision rule before collection or access.",
+      "acceptance": "Before searching parameters, register hypotheses, chronological splits, baselines, trial budget, cost stress and a sealed holdout."
+    },
+    {
+      "id": "P2-breakout-attribution",
       "status": "queued",
       "role": "quantitative-research",
-      "acceptance": "Before searching parameters, register hypotheses, chronological splits, baselines, trial budget, cost stress and a sealed holdout."
+      "inputs": ["research/hypotheses/donchian-family.md", "research/hypotheses/donchian-entry-72-amendment-1.json"],
+      "budget": "One descriptive review of existing fills, zero new strategy variants or parameter searches.",
+      "acceptance": "Reconcile gross price P&L, trading costs and the payoff of trades kept or skipped by the longer breakout rule using only already observed segments. Pair overlapping trades explicitly. Record whether an independently testable mechanism remains. Close the family if the evidence cannot motivate a fresh hypothesis. Treat the reviewed dates as exploratory for every successor."
     }
   ]
 }
