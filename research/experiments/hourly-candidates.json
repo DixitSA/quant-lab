@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "HOURLY-CANDIDATES",
+  "started_at_utc": "2026-11-27T07:58:01.191515+00:00",
+  "snapshot": {
+    "closed_rows": 720,
+    "dataset_id": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "fetched_at_utc": "2026-11-27T01:40:03.461331+00:00",
+    "first_open_utc": "2026-10-28T01:00:00+00:00",
+    "last_open_utc": "2026-11-27T00:00:00+00:00",
+    "ohlcv_sha256": "5aa6cdb99e5a096792b15db91fc5e1f3244a83a8cb2f6166a81d9b66443ea3a6",
+    "pair": "BTC/USD",
+    "raw_sha256": "58253320f8f180a937903b69d95285b78d3243dd504b4234ca3325c77a4a7d65",
+    "schema_version": 1,
+    "source_url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60",
+    "timeframe": "1h"
+  },
+  "preregistration": {
+    "path": "research/hypotheses/hourly-candidates.json",
+    "sha256": "e1b0d42c11694404ba62ae59bc3203b7d36028302da1730e60bcf55670ccf6cd"
+  },
+  "trial": {
+    "dataset": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "window": "1793325600-1795737600; warmup_rows=49",
+    "strategy": "d2f54022aa2c568ed2f5e1894b42e79809e55552e206960704494e22d304f2b5",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; config=367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee_per_side=0.008; spread/slippage/liquidity unmodeled"
+  },
+  "strategy_sha256_lf": {
+    "BtcTrend": "96ca53148ebfd30aa705561cb4818e22457fa359c17cd459d76b7a70619bedf2",
+    "DonchianBreakout": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+    "BandReversion": "3c1ec12e90776dce8730a7bbd6641d33521cee33adca5af6a57b3950c312d85e"
+  },
+  "engine": "2026.10",
+  "ccxt": "4.5.94",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "source_sha256_lf": {
+    "configs/paper.json": "367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326",
+    "uv.lock": "0a8f78d3f3313883c1dcf4c331c003dd1a3cffad859634e8e81c5274ddad5f2c",
+    "scripts/candidates_batch.py": "19b697a9e4479f158ef660c0a088bf89ab76abab5871c9b2779f7d6d978fdc4e",
+    "scripts/market_data.py": "dd57ab636afaebd3ae0afcb18aa4abf5c9d2a94ebfd79228b6ad3413036ceaf8",
+    "scripts/replay.py": "9f8608ab7a90f05ec8331e90b23f835b2b36a67a9694e62f091b53bd0ad58e63",
+    "scripts/paper.py": "f6935c14b2eeb63c462a8f11c347f356f7c5f91d370af8fa5627b820ae5b5a0a"
+  },
+  "engine_command": [
+    "python",
+    "-I",
+    "-X",
+    "utf8",
+    "-m",
+    "freqtrade",
+    "backtesting",
+    "--config",
+    "paper.json",
+    "--strategy-list",
+    "BtcTrend",
+    "DonchianBreakout",
+    "BandReversion",
+    "--strategy-path",
+    "strategy",
+    "--userdir",
+    "user_data",
+    "--datadir",
+    "candles",
+    "--data-format-ohlcv",
+    "json",
+    "--pairs",
+    "BTC/USD",
+    "--timeframe",
+    "1h",
+    "--timerange",
+    "1793325600-1795737600",
+    "--fee",
+    "0.008",
+    "--cache",
+    "none",
+    "--export",
+    "trades",
+    "--backtest-directory",
+    "export",
+    "--no-color"
+  ],
+  "start_utc": "2026-10-30T02:00:00+00:00",
+  "last_utc": "2026-11-27T00:00:00+00:00",
+  "wallet_usd": 1000,
+  "stake_usd": 100,
+  "fee_rate_each_side": 0.008,
+  "warmup_rows": 49,
+  "archive_sha256": "41c310e41aef0c11bf09e6421edca98a10c84d1a843f89b35121dfd62b0c5124",
+  "engine_log_sha256": "79ed62eb4f644bee1821032b1b0177c8f0dcf55932f91ab6c23bbf757e02d955",
+  "local_artifacts": "data/replays/candidates-2av9g877",
+  "results": {
+    "BtcTrend": {
+      "trade_count": 9,
+      "wins": 1,
+      "losses": 8,
+      "draws": 0,
+      "trades_sha256": "cfa9b43029af47fac25d4dc396969623e160a5e60c9918e123fcfaa9d161172e",
+      "profit_usd": -20.487333959999997,
+      "return_ratio": -0.020487333959999996,
+      "starting_balance_usd": 1000,
+      "ending_balance_usd": 979.512666045712,
+      "closed_trade_drawdown_ratio": 0.02048733396,
+      "marked_drawdown_ratio": 0.020643717106832105,
+      "turnover_usd": 1793.859022286,
+      "exposure_ratio_hourly_closes": 0.2786885245901639,
+      "force_exits": 1
+    },
+    "DonchianBreakout": {
+      "trade_count": 6,
+      "wins": 0,
+      "losses": 6,
+      "draws": 0,
+      "trades_sha256": "ead7271e201f69ff67de268d6e27860ed2611f089432dede908fad8d977291ef",
+      "profit_usd": -15.97804326,
+      "return_ratio": -0.015978043259999998,
+      "starting_balance_usd": 1000,
+      "ending_balance_usd": 984.0219567496318,
+      "closed_trade_drawdown_ratio": 0.01597804326000005,
+      "marked_drawdown_ratio": 0.01597820578460807,
+      "turnover_usd": 1193.567224421,
+      "exposure_ratio_hourly_closes": 0.20864381520119224,
+      "force_exits": 0
+    },
+    "BandReversion": {
+      "trade_count": 8,
+      "wins": 1,
+      "losses": 7,
+      "draws": 0,
+      "trades_sha256": "28fbda7f5976af836aaffe2403343b1afa579357576b2c837535cdfbe0381d48",
+      "profit_usd": -29.23854277,
+      "return_ratio": -0.029238542769999997,
+      "starting_balance_usd": 1000,
+      "ending_balance_usd": 970.7614572218722,
+      "closed_trade_drawdown_ratio": 0.02923854276999998,
+      "marked_drawdown_ratio": 0.029238542778127763,
+      "turnover_usd": 1583.425924766,
+      "exposure_ratio_hourly_closes": 0.23845007451564829,
+      "force_exits": 0
+    }
+  },
+  "h001_baseline": {
+    "expected": "e45c507c6e9a873b2bd7c5544d51f13e576108303db3216d20e169238db39a82",
+    "replayed": "e45c507c6e9a873b2bd7c5544d51f13e576108303db3216d20e169238db39a82",
+    "exact_match": true
+  },
+  "benchmarks": {
+    "cash": {
+      "return_ratio": 0,
+      "ending_balance_usd": 1000
+    },
+    "btc_buy_and_hold_matched_stake": {
+      "return_ratio": -0.022625437265308124,
+      "ending_balance_usd": 977.3745627346918
+    },
+    "btc_buy_and_hold": {
+      "return_ratio": -0.22625437265308124,
+      "ending_balance_usd": 773.7456273469188
+    },
+    "passive_fill_convention": "Open BTC at the first executable hourly open and liquidate at the last open. Same fee, fractional BTC."
+  },
+  "limitations": [
+    "Each strategy has an independent simulated wallet. Freqtrade used the local closed snapshot and current public Kraken precision and market limits.",
+    "Fee-only candle simulation. Spread, slippage, depth and market impact are unmodeled. Marked drawdown uses hourly closing liquidation value after modeled exit fee.",
+    "Single mostly falling 28-day engineering sample. No parameter tuning, sensitivity testing, independent holdout or live/paper execution."
+  ],
+  "status": "completed",
+  "engine_archive": "export/backtest-result-2026-11-27_07-58-21.zip",
+  "reproduction_command": "python scripts/candidates_batch.py data/snapshots/87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627/manifest.json",
+  "verification": {
+    "memory_check": "Trial differs from H001 in strategy only. Tested no other setting.",
+    "strategy_fixtures": "Both candidates produce hand-checked entry and exit signals. Signals and inputs are unchanged across tested prefixes, and volume zero suppresses signals.",
+    "order_fills_audited": {
+      "BtcTrend": 18,
+      "DonchianBreakout": 12,
+      "BandReversion": 16
+    },
+    "zero_volume_fills": 0,
+    "order_reconciliation": "Engines use identical time bounds and 49 warm-up rows. All export fills occurred within the executable clock on positive-volume closed-source candles. Returned wallet balances match reconstructed fee-adjusted order cashflow to within $0.01 for every strategy.",
+    "comparison": "The unchanged comparator reproduced the earlier BtcTrend trade and result digests. Cash led the three active variants. Donchian was the highest-returning active variant in this sample."
+  }
+}

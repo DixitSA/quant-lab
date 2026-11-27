@@ -1,0 +1,65 @@
+{
+  "name": "BandReversion",
+  "version": 1,
+  "source": "user_data/strategies/BandReversion.py",
+  "source_sha256_lf": "3c1ec12e90776dce8730a7bbd6641d33521cee33adca5af6a57b3950c312d85e",
+  "status": "Backtested",
+  "scope": "engineering smoke only",
+  "hypothesis": "research/hypotheses/hourly-candidates.json",
+  "design_reference": "docs/strategy-sources.md",
+  "venue": "kraken",
+  "markets": [
+    "BTC/USD spot"
+  ],
+  "timeframes": [
+    "1h"
+  ],
+  "features": [
+    "closed-candle open/high/low/close series for execution and indicators",
+    "typical price",
+    "Wilder RSI of close",
+    "positive volume"
+  ],
+  "parameters": {
+    "bollinger_bars": 20,
+    "bollinger_sigma": 2,
+    "bollinger_ddof": 0,
+    "bollinger_price": "(high + low + close) / 3",
+    "rsi_method": "Wilder (TA-Lib)",
+    "rsi_bars": 14,
+    "rsi_entry_upper_exclusive": 30,
+    "exit_close_at_or_above_mean": true,
+    "startup_candles": 49,
+    "stoploss_fraction": -0.1,
+    "short_allowed": false,
+    "fee_per_side": 0.008
+  },
+  "experiments": [
+    "research/experiments/hourly-candidates.json"
+  ],
+  "out_of_sample": null,
+  "forward_performance": null,
+  "approval": {
+    "independent_strategy_validation": false,
+    "live": false
+  },
+  "weaknesses": [
+    "A declining market can keep price below the mean, leading to repeated loss or a stop exit. RSI is sensitive to finite startup history.",
+    "Single short sample with a falling BTC price. No independent holdout or regime validation.",
+    "Simulated fills omit spread, slippage, depth and market impact."
+  ],
+  "history": [
+    {
+      "step": "Proposed",
+      "evidence": "research/hypotheses/hourly-candidates.json"
+    },
+    {
+      "step": "Implemented",
+      "evidence": "tests/test_candidates.py"
+    },
+    {
+      "step": "Backtested",
+      "evidence": "research/experiments/hourly-candidates.json"
+    }
+  ]
+}

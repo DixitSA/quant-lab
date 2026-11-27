@@ -1,0 +1,58 @@
+{
+  "name": "DonchianBreakout",
+  "version": 1,
+  "source": "user_data/strategies/DonchianBreakout.py",
+  "source_sha256_lf": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+  "status": "Backtested",
+  "scope": "engineering smoke only",
+  "hypothesis": "research/hypotheses/hourly-candidates.json",
+  "design_reference": "docs/strategy-sources.md",
+  "venue": "kraken",
+  "markets": [
+    "BTC/USD spot"
+  ],
+  "timeframes": [
+    "1h"
+  ],
+  "features": [
+    "prior closed-bar highs and lows",
+    "current closed-bar close",
+    "positive volume"
+  ],
+  "parameters": {
+    "entry_prior_high_bars": 20,
+    "exit_prior_low_bars": 10,
+    "startup_candles": 49,
+    "stoploss_fraction": -0.1,
+    "short_allowed": false,
+    "fee_per_side": 0.008
+  },
+  "experiments": [
+    "research/experiments/hourly-candidates.json"
+  ],
+  "out_of_sample": null,
+  "forward_performance": null,
+  "approval": {
+    "independent_strategy_validation": false,
+    "live": false
+  },
+  "weaknesses": [
+    "Breakouts can fail repeatedly during mean-reverting conditions, and the short exit channel can increase turnover.",
+    "Single short sample with a falling BTC price. No independent holdout or regime validation.",
+    "Simulated fills omit spread, slippage, depth and market impact."
+  ],
+  "history": [
+    {
+      "step": "Proposed",
+      "evidence": "research/hypotheses/hourly-candidates.json"
+    },
+    {
+      "step": "Implemented",
+      "evidence": "tests/test_candidates.py"
+    },
+    {
+      "step": "Backtested",
+      "evidence": "research/experiments/hourly-candidates.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "HOURLY-CANDIDATES",
+  "hypothesis": "Compare fixed Donchian and Bollinger/RSI adaptations with the unchanged SMA benchmark under the exact H001 fee and clock assumptions.",
+  "context": "Single 720-hour Kraken BTC/USD snapshot. Evaluated 2026-10-30 02:00 through 2026-11-27 00:00 UTC after 49 startup rows. Separate 1,000 USD simulated wallets, one fixed 100 USD position, 10% stop, 0.8% per side. The candidates are clean-room 20/10 Donchian and mean-exit Bands/RSI variants.",
+  "trial": {
+    "dataset": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "window": "1793325600-1795737600; warmup_rows=49",
+    "strategy": "d2f54022aa2c568ed2f5e1894b42e79809e55552e206960704494e22d304f2b5",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; config=367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee_per_side=0.008; spread/slippage/liquidity unmodeled"
+  },
+  "outcome": "Donchian lost 1.60% over six trades, BtcTrend lost 2.05% over nine, and Band Reversion lost 2.92% over eight. Matched-stake BTC lost 2.26%, cash was flat, and fully invested BTC lost 22.63%. Exact BtcTrend result and trade hashes reproduced. All 46 fills had positive-volume candles and each wallet reconciled. No promotion.",
+  "untested": "Performance across market regimes, independent lookahead/recursive analysis, spread/slippage stress, longer archive and prospective holdout evidence.",
+  "evidence": {
+    "path": "research/experiments/hourly-candidates.json",
+    "sha256": "4bbadb3923365df7452d16156b8bbd8aa1e496ab8de5aeb2dabf12d8d2cb61ab"
+  },
+  "next_change": "Freeze a longer data archive and preregister regime windows and common cost stresses for the three fixed strategies and cash before tuning or model selection.",
+  "acceptance": "Numerical costs, passive benchmarks, trial budget, reproducible data identity, measurable gates, and an independently controlled sealed holdout are in the protocol before selection."
+}

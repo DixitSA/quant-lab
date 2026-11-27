@@ -32,13 +32,14 @@ In a second terminal, use `uv run --locked python scripts/paper.py --health`. St
 
 ## Daily reports and research memory
 
-The Ubuntu user timer sends a private Telegram report at 09:00 America/New_York. It covers closed trades and realized USD P&L for the preceding UTC day, plus current open positions and paper heartbeat. Preview with `python scripts/daily_report.py`. [Service setup](docs/operations.md#ubuntu-user-services)
+Three independent paper wallets run BtcTrend, DonchianBreakout and BandReversion. Each starts with $1,000 of simulated USD. The Ubuntu user timer sends one combined private Telegram report at 09:00 America/New_York. It covers closed trades and realized USD P&L for the preceding UTC day, plus current open positions and paper heartbeat. Preview with `python scripts/daily_report.py --all-strategies`. [Service setup](docs/operations.md#ubuntu-user-services)
 
 Start a research session with `python scripts/memory.py recall`. Each lesson identifies the experiment, its evidence hash, the outcome and the acceptance criteria for the next change. [Project conventions](AGENTS.md)
 
 ## Project context
 
 - [Session status and evidence](docs/status.md)
+- [Three-strategy comparison](research/experiments/hourly-candidates.json), [strategy sources](docs/strategy-sources.md) and [retrieval research](docs/retrieval-research.md)
 - [Architecture decision](docs/architecture.md) and [upstream research](docs/research.md)
 - [Strategy registry](strategies/registry/btc-trend.json) and [research hypothesis](research/hypotheses/btc-trend.md)
 - [Milestones and validation gates](docs/roadmap.md)
