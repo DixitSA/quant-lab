@@ -47,9 +47,11 @@
     },
     {
       "id": "P2-spot-volatility-regime",
-      "status": "queued",
+      "status": "running_on_jarvis",
       "role": "quantitative-research",
-      "budget": "One independently testable spot-or-cash hypothesis. No parameter sweep.",
+      "protocol": "research/hypotheses/continuous-spot.json",
+      "operations": "docs/research-operations.md",
+      "budget": "One frozen challenger at a time. No model calls during hourly capture or scoring. Model calls only for research replenishment and independent gates.",
       "acceptance": "State why a volatility regime should alter future returns or downside risk after costs. Specify a lagged, observable state, a matched passive exposure benchmark, turnover, a falsification rule and fresh chronological checks before requesting implementation. Record the negative case if no mechanism is justified."
     }
   ]
