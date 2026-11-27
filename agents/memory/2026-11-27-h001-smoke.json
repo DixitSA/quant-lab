@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "H001",
+  "hypothesis": "Test whether the fixed 24/48-hour BTC/USD SMA crossover can be replayed using closed candles. The economic hypothesis is that persistent moves can cover whipsaw and round-trip costs.",
+  "context": "Kraken spot, BTC/USD hourly, 720 closed candles, 49 warm-up rows. Two uncached Windows Freqtrade 2026.10 runs, 2026-10-30 02:00 through 2026-11-27 00:00 UTC. $1,000 wallet, $100 stake, 0.8% fee per side.",
+  "trial": {
+    "dataset": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "window": "1793325600-1795737600; warmup_rows=49",
+    "strategy": "96ca53148ebfd30aa705561cb4818e22457fa359c17cd459d76b7a70619bedf2",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; config=367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee_per_side=0.008; spread/slippage/liquidity unmodeled"
+  },
+  "outcome": "Trade and result hashes matched across both runs. Nine trades ended at $979.51 (-2.05%), compared with $1,000.00 cash, $977.37 for matched-stake BTC plus cash, and $773.75 for fully invested BTC.",
+  "untested": "Whether the strategy can beat cash and matched-stake BTC after realistic costs across regimes. The smoke run had no parameter search, holdout, spread, slippage or liquidity model.",
+  "evidence": {
+    "path": "research/experiments/h001-initial.json",
+    "sha256": "a13cf9fface63fec85e8d2dc9f1f507298c018fa2cf704e1053c3d0e58b8e5c4"
+  },
+  "next_change": "Freeze a longer Kraken archive and pre-register chronological evaluation of the fixed rule before parameter search. See P2-archive and P2-preregister in the queue.",
+  "acceptance": "Before parameter search, a dated protocol identifies the verified archive, evaluation windows, cash and passive benchmarks, execution and cost stress assumptions, trial budget, numerical pass/fail rules, and an independently controlled sealed holdout."
+}

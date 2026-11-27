@@ -1,5 +1,13 @@
 # Status · 2026-11-27
 
+**Current deployment.** The guarded paper worker is running on the intended Ubuntu 26.04 machine as a native systemd user service. Docker was absent. The user's existing uv and lingering user manager support the pinned Python 3.12 runtime. The deployed source revision is `e4617b1`. Freqtrade 2026.10 / CCXT 4.5.94 logged dry-run mode and a current RUNNING heartbeat. Three focused reporter tests also passed on target. A point-in-time sample reported 238 MB worker memory, zero service restarts and 85 GB free disk. The existing workloads continue alongside the paper bot.
+
+The one-shot Telegram service uses the existing XLTD digest's verified private chat via account-private files. Telegram confirmed the first send, systemd recorded success, and the enabled persistent timer showed 2026-11-27 14:00 UTC (09:00 New York) as its next activation. Confirmation refers to API acceptance. The message covers the preceding UTC day's closed trades and realized USD P&L plus current positions and heartbeat. The first report had zero closed trades and no open positions. Native setup and recovery procedures are in [operations](operations.md). Recovery with an open paper position and the first timer-triggered delivery are outstanding observations. The original container recovery gate is specific to Compose.
+
+**Research memory.** Use `python scripts/memory.py recall` when beginning a hypothesis and `check-trial` for a proposed experiment. H001 is the first verified lesson. The decision and its evidence survive the conversation. The memory and Telegram additions passed the 13-test local suite and independent Astra review.
+
+## Original Windows simulation milestone
+
 **Gate 0 passed. Gate 1 passed for native Windows simulation.** The independent Astra judge reviewed the architecture, then reviewed the paper safety, replay and restart evidence. The Ubuntu deployment gate is open pending access to the designated host. The guarded paper worker was stopped after the drill. Strategy lifecycle is **Backtested**. No live authorization exists.
 
 ## What is runnable
@@ -22,7 +30,7 @@ The project pins Freqtrade 2026.10, Python 3.12, a uv lock and an official Linux
 
 Kraken returned one more row than the published 720-record description suggested. The loader accepts 720 closed rows plus the forming hour, validates continuity, and rejects a stale final timestamp. Freqtrade schema validation rejected an explicit disabled Telegram block without credentials. The supported config now omits both RPC integrations and the launcher rejects adding either. Both defects were found during actual integration.
 
-## Open items
+## Items identified in the initial milestone
 
 1. Run the [Ubuntu restore drill](operations.md) and measure memory/disk/CPU on target. Check stale-feed behavior and reconcile a simulated open position across restart. Native heartbeat health measures the latest RUNNING heartbeat; it can remain fresh for up to 180 seconds after the process exits.
 2. Retain the local dataset archive separately when moving or backing up the project. Frozen candles are exact; engine replay currently consults Kraken's public market metadata, so changed exchange precision or trade limits can change a future result.

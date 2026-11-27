@@ -6,6 +6,8 @@ Build a reproducible, self-hosted spot research platform. The decision criterion
 
 Read `docs/status.md`, then the single active item in `agents/queue.json`. Open only the referenced files. `docs/architecture.md` records system boundaries and the initial decision. `docs/research.md` contains the dated dependency review. `docs/roadmap.md` defines promotion evidence. Use `README.md` and `docs/operations.md` for supported commands.
 
+Before starting a research item, run `python scripts/memory.py recall` with a hypothesis ID or topic. The `quant-experiment` skill explains how to check a proposed trial and leave evidence for the next session.
+
 ## Development
 
 - Give coding tasks to bounded lower-cost workers, one owner per path, one acceptance check and no recursive delegation. Prefer the installed Ponytail guidance, stdlib and native Freqtrade features. Review any external skill or strategy before use. Astra only judges gates and must be independent of the author. Record material findings and retest corrections.

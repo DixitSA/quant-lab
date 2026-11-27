@@ -30,6 +30,12 @@ uv run --locked python scripts/paper.py
 
 In a second terminal, use `uv run --locked python scripts/paper.py --health`. Stop with Ctrl+C. The launcher rejects exchange credentials, configuration overlays and attempts to enable live trading. It stores paper state under `state/`. For the pinned Ubuntu Compose configuration and backup instructions, see the [operations runbook](docs/operations.md).
 
+## Daily reports and research memory
+
+The Ubuntu user timer sends a private Telegram report at 09:00 America/New_York. It covers closed trades and realized USD P&L for the preceding UTC day, plus current open positions and paper heartbeat. Preview with `python scripts/daily_report.py`. [Service setup](docs/operations.md#ubuntu-user-services)
+
+Start a research session with `python scripts/memory.py recall`. Each lesson identifies the experiment, its evidence hash, the outcome and the acceptance criteria for the next change. [Project conventions](AGENTS.md)
+
 ## Project context
 
 - [Session status and evidence](docs/status.md)

@@ -38,6 +38,8 @@ cd "$HOME/quant-lab"
 systemd-analyze calendar '*-*-* 09:00:00 America/New_York'
 ```
 
+On the current Ubuntu host, the private destination from the existing XLTD digest is already provisioned. The two report credential files have mode 0600. To rotate, update them locally and start the report service once. The existing XLTD sender uses its own configuration. Use its configured destination without starting a second Telegram listener.
+
 For a new setup, use [BotFather](https://t.me/BotFather) to create a dedicated report bot. Open its private chat in Telegram and press **Start**. Run the following setup in an interactive terminal on the Ubuntu host. It prompts for the token without echoing it, verifies the intended private chat using a one-time phrase, and saves the two values in account-private files outside the checkout. [Telegram Bot API](https://core.telegram.org/bots/api#getupdates)
 
 ```sh

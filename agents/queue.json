@@ -9,9 +9,10 @@
       "inputs": [
         "docs/status.md",
         "docs/operations.md",
-        "compose.yaml"
+        "deploy/quant-lab-paper.service",
+        "deploy/quant-lab-report.timer"
       ],
-      "acceptance": "Verify the pinned service on the intended Ubuntu host using public data only. Record startup, local monitoring, controlled stop, persisted state and recovery. Requires access to designated host."
+      "acceptance": "The native target is running. Confirm the first scheduled daily report, then demonstrate restart/restore with a simulated open position in an isolated paper ledger and document stale-feed behavior. Avoid interrupting the operational worker for fixtures."
     },
     {
       "id": "P2-archive",
