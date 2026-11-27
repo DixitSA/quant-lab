@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "dataset_id": "kraken-spot-btc-usd-hourly-2024-2025",
+  "acquired_on_utc": "2026-11-27",
+  "source": {
+    "venue": "Kraken",
+    "trading_mode": "spot",
+    "pair": "BTC/USD",
+    "archive_symbol": "XBTUSD",
+    "support_url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+    "part_url_prefix": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part",
+    "part_sizes_bytes": [
+      2097152000,
+      2097152000,
+      2097152000,
+      2097152000,
+      1157945626
+    ],
+    "published_part_checksums_url": "https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt",
+    "published_part_sha256_unverified": [
+      "12ce809a0cc12c421f9bb871434f71eca8b3c258cb194efae258318a683b9491",
+      "7086e1915e79b5157fae05978ca9603da7f918a091652b5fdedda7d7a53d03ee",
+      "880fcf84e177e50ca946f3f5cb6d57c721a4950853ca1bf6bdde526896013cc1",
+      "3fa1fdfbb94c5a3cc861068a11b5c309502a8ac8da0f4c6f091c5a2968451157",
+      "db2c8b80c92a2e09b3f71f464b0b55574bd56c645d2560169dbbe4887b9c00eb"
+    ],
+    "published_full_zip_sha256_unverified": "bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7",
+    "member": {
+      "bytes": 6582038,
+      "sha256": "8e223ba40708314039ed95dfdff9c833d8f5341b43b59a95d73bc8aba132baed",
+      "path": "XBTUSD_60.csv",
+      "zip_crc32": "5be90e27"
+    },
+    "range_bytes_transferred": 3421876,
+    "verification": "Exact HTTP 206 part content ranges and lengths, ZIP member CRC32 and SHA-256. The full-part and full ZIP digests are Kraken-published values. Only the ranges needed to extract and verify the named member were fetched. Off-window OHLCV fields were neither parsed nor retained."
+  },
+  "window": {
+    "start_utc": "2023-12-28T23:00:00+00:00",
+    "research_start_utc": "2024-01-01T00:00:00+00:00",
+    "end_utc_exclusive": "2026-01-01T00:00:00+00:00",
+    "last_observed_open_utc": "2025-12-31T23:00:00+00:00",
+    "candle_minutes": 60,
+    "timestamp_convention": "UTC open of a closed interval",
+    "warmup_rows": 73,
+    "research_rows": 17524,
+    "total_rows": 17597,
+    "calendar_hours": 17617,
+    "missing_hours": 20,
+    "missing_hour_opens_utc": [
+      "2024-01-08T09:00:00+00:00",
+      "2024-01-08T10:00:00+00:00",
+      "2024-01-20T17:00:00+00:00",
+      "2024-01-20T18:00:00+00:00",
+      "2024-01-20T19:00:00+00:00",
+      "2024-01-20T20:00:00+00:00",
+      "2024-04-14T04:00:00+00:00",
+      "2024-04-14T05:00:00+00:00",
+      "2024-04-14T06:00:00+00:00",
+      "2024-04-14T07:00:00+00:00",
+      "2024-04-14T08:00:00+00:00",
+      "2025-01-25T15:00:00+00:00",
+      "2025-01-25T16:00:00+00:00",
+      "2025-01-25T17:00:00+00:00",
+      "2025-08-28T09:00:00+00:00",
+      "2025-11-01T16:00:00+00:00",
+      "2025-11-01T17:00:00+00:00",
+      "2025-11-01T18:00:00+00:00",
+      "2025-11-01T19:00:00+00:00",
+      "2025-11-01T20:00:00+00:00"
+    ]
+  },
+  "validation": "Exact manifest of observed hourly UTC opens, including all 73 consecutive warm-up hours and 20 missing research hours. Zero duplicate, out-of-order or off-grid opens. All prices and volumes finite. Positive prices, volume and trade counts. Lows and highs bound opens and closes. Both outputs preserve the same missing opens as the source.",
+  "local_directory": "data/iteration",
+  "files": {
+    "XBTUSD_60.csv": {
+      "bytes": 1178290,
+      "sha256": "c6e2f63021212403a242c71ddc6a15cb9853bcf855c433c450a761a8947740cc"
+    },
+    "BTC_USD-1h.feather": {
+      "bytes": 845866,
+      "sha256": "6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66"
+    }
+  },
+  "format": {
+    "csv": "Exact Kraken headerless member lines within the recorded window, retaining the trade-count column.",
+    "feather": "Arrow IPC/Feather v2 uncompressed, UTC millisecond date column followed by float64 open, high, low, close and volume.",
+    "pyarrow_version": "26.0.1"
+  },
+  "restore": {
+    "setup": "Run from the project root with the repository Python 3.12 environment synced from uv.lock. The HTTPS restore also requires curl.",
+    "from_kraken": "uv run --frozen python research/tools/iteration/prepare.py --fetch",
+    "from_backup": "Copy the frozen XBTUSD_60.csv to data/iteration/ and run the local verification command. It reconstructs a missing Feather file.",
+    "verify_local": "uv run --frozen python research/tools/iteration/prepare.py",
+    "integrity": "Existing files whose bytes differ from the manifest are rejected. Inspect and move a failed file aside before restoring from a verified backup or the official archive."
+  }
+}
