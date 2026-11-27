@@ -4,7 +4,7 @@
 
 | Responsibility | Owner and boundary |
 | --- | --- |
-| Historical inputs | Capture Kraken's public OHLC response, exclude the final forming candle, validate closed hourly rows, preserve source and input hashes. Replay a frozen snapshot. The REST horizon is 720 records including the partial candle. |
+| Historical inputs | Capture Kraken's public OHLC response, exclude the final forming candle, validate closed hourly rows, preserve source and input hashes. Replay a frozen snapshot. This capture returned 720 closed records plus the partial candle. |
 | Strategy | One long-only hourly trend hypothesis in a Freqtrade strategy. It declares signals. It cannot grant permission to run with exchange credentials. |
 | Simulated execution | Freqtrade 2026.10 and its CCXT adapter handle market metadata, order simulation, position accounting, backtest engine and the SQLite paper ledger. Engine and config are shared with the paper path. Candle fills remain hypothetical. |
 | Analytics | Use Freqtrade's exported results plus a compact experiment record. Compare to cash and same-window BTC. Preserve the inputs needed to explain a decision. |

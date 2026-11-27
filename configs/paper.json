@@ -1,0 +1,57 @@
+{
+  "strategy": "BtcTrend",
+  "timeframe": "1h",
+  "dry_run": true,
+  "dry_run_wallet": 1000,
+  "trading_mode": "spot",
+  "margin_mode": "",
+  "max_open_trades": 1,
+  "stake_currency": "USD",
+  "stake_amount": 100,
+  "tradable_balance_ratio": 0.99,
+  "fee": 0.008,
+  "exchange": {
+    "name": "kraken",
+    "key": "",
+    "secret": "",
+    "pair_whitelist": [
+      "BTC/USD"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "order_types": {
+    "entry": "market",
+    "exit": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": false
+  },
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "exit_timeout_count": 0,
+    "unit": "minutes"
+  },
+  "db_url": "sqlite:///paper.sqlite",
+  "initial_state": "running",
+  "force_entry_enable": false,
+  "dataformat_ohlcv": "json",
+  "dataformat_trades": "feather",
+  "internals": {
+    "heartbeat_interval": 60
+  }
+}

@@ -1,0 +1,32 @@
+# Status · 2026-11-27
+
+**Gate 0 passed. Gate 1 passed for native Windows simulation.** The independent Astra judge reviewed the architecture, then reviewed the paper safety, replay and restart evidence. The Ubuntu deployment gate is open pending access to the designated host. The guarded paper worker was stopped after the drill. Strategy lifecycle is **Backtested**. No live authorization exists.
+
+## What is runnable
+
+The project pins Freqtrade 2026.10, Python 3.12, a uv lock and an official Linux amd64-compatible image digest. The sole strategy is a long-only 24/48-hour SMA crossover. Kraken public OHLC capture, validated archive/restore, exact dataset replay, benchmark reporting, a paper-only launcher, persistent SQLite and CLI health work locally. The repository includes the [upstream comparison](research.md), [architecture](architecture.md), [operations](operations.md), two repo-local Codex skills and a bounded task queue.
+
+## Evidence
+
+| Check | Result |
+| --- | --- |
+| Dependency resolution | Installed 82 packages in a Windows project venv, Freqtrade 2026.10, CCXT 4.5.94, CPython 3.12.10. `uv lock --check` resolved 84 across the lock targets. `uv pip check` reported all installed packages compatible. |
+| Critical suite | `python -m unittest discover -s tests -v` passed 8/8. Covered forming candles and provenance, gaps/duplicates/nonfinite values, hash tampering, archive round-trip, the actual endpoint row count, guarded launch, heartbeat freshness and strategy prefix invariance. |
+| Real public sample | Kraken returned 721 BTC/USD hourly records. Dropped the forming bar and froze 720 consecutive closes with UTC open timestamps from 2026-10-28 01:00 through 2026-11-27 00:00. Archive creation and restore resolved the same snapshot ID. Portable archive `data/h001-kraken.zip` SHA-256 `ad1ceef23f27f70d4b4e95f8d87e2c9a328c0fdc0798436200adcc69a3c71998`. |
+| Execution replay | 49 warm-up candles; requested evaluation from 2026-10-30 02:00 through 2026-11-27 00:00 UTC. Two independent uncached Freqtrade runs returned identical full trade and result hashes. Result SHA-256 `e45c507c6e9a873b2bd7c5544d51f13e576108303db3216d20e169238db39a82`. [Machine record](../research/experiments/h001-initial.json) |
+| Outcome | Nine simulated trades, $1,000 initial wallet, $100 stake. Ended at $979.51266604 after a modeled 0.008 fee each side. Cash ended at $1,000, $100 passive BTC plus cash at $977.37456, and fully invested BTC at $773.74563. Spread, slippage and liquidity impact were unmodeled. No holdout or parameter search. |
+| Paper startup/restart | Two distinct processes (142680, 147660) reached RUNNING against public Kraken. Each health check passed. SIGINT triggered engine cleanup. SQLite integrity passed twice. Both had bot start `2026-11-27 01:45:13.323752` UTC; worker startup advanced from `01:45:13.844201` to `04:55:38.082538`. Zero paper trades at both checks. A separate copy of the stopped ledger retained both values, zero trades and `integrity_check=ok`. |
+| Container and workflows | Compose v5.8.0 accepted the manifest with `config --quiet`. Docker Hub reported the pinned Linux amd64 image. Both repo-local skills passed the installed Skill Creator validator. |
+
+## Integration findings
+
+Kraken returned one more row than the published 720-record description suggested. The loader accepts 720 closed rows plus the forming hour, validates continuity, and rejects a stale final timestamp. Freqtrade schema validation rejected an explicit disabled Telegram block without credentials. The supported config now omits both RPC integrations and the launcher rejects adding either. Both defects were found during actual integration.
+
+## Open items
+
+1. Run the [Ubuntu restore drill](operations.md) and measure memory/disk/CPU on target. Check stale-feed behavior and reconcile a simulated open position across restart. Native heartbeat health measures the latest RUNNING heartbeat; it can remain fresh for up to 180 seconds after the process exits.
+2. Retain the local dataset archive separately when moving or backing up the project. Frozen candles are exact; engine replay currently consults Kraken's public market metadata, so changed exchange precision or trade limits can change a future result.
+3. Freeze a longer point-in-time archive and pre-register chronological walk-forward and holdout evaluation. Add measured spread, slippage and liquidity stress before judging a strategy. The current sample and nine trades provide no basis for an allocation.
+4. Before any live work, review eligibility including state and employer restrictions, tax reporting, independent risk enforcement, incident response, secret isolation and capital limits with the user. Development has no account permissions.
+
+GitHub is private and empty by request. All source and session records are local. [Queue](../agents/queue.json)
