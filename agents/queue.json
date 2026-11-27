@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "concurrency": 1,
+  "items": [
+    {
+      "id": "P1-ubuntu-recovery",
+      "status": "next",
+      "role": "operations",
+      "inputs": [
+        "docs/status.md",
+        "docs/operations.md",
+        "compose.yaml"
+      ],
+      "acceptance": "Verify the pinned service on the intended Ubuntu host using public data only. Record startup, local monitoring, controlled stop, persisted state and recovery. Requires access to designated host."
+    },
+    {
+      "id": "P2-archive",
+      "status": "queued",
+      "role": "data-engineering",
+      "acceptance": "Freeze a longer Kraken historical archive with source checksum, trading-pair coverage, UTC gap policy and reproducible replay."
+    },
+    {
+      "id": "P2-preregister",
+      "status": "queued",
+      "role": "quantitative-research",
+      "acceptance": "Before searching parameters, register hypotheses, chronological splits, baselines, trial budget, cost stress and a sealed holdout."
+    }
+  ]
+}
