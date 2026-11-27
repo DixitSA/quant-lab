@@ -1,0 +1,15 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-FILTER",
+  "candidate": "DonchianTrendFilter",
+  "shared_protocol": "research/hypotheses/breakout-followup.json",
+  "interval": {"start": 1767225600, "end_exclusive": 1775001600, "warmup_start": 1766502000, "retained_hours": 2160, "excluded_hours": 0},
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1767225600-1775001600 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20/10 plus strict current closed close > 200-candle simple mean of closed closes, inclusive of decision close; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "reason": "A breakout is more likely to persist in a broader upward price trend. The SMA filter might prevent fee-heavy countertrend entries and improve gross P&L. It can miss early reversals, and the added delay can erase gains. The hypothesis concerns the existing roughly 10-hour reversal channel, without fitting the SMA to 2025.",
+  "acceptance": "At least eight natural closes with audited data/orders, positive gross P&L above parent, positive stressed net P&L above cash, matched passive and parent, and worst stressed marked drawdown no worse than parent. See common outcome precedence.",
+  "literature": {"source": "Faber, A Quantitative Approach to Tactical Asset Allocation. The primary study evaluates broader moving average timing on a different horizon.", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461"}
+}

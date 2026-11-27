@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-TIME",
+  "candidate": "DonchianTimeExit",
+  "shared_protocol": "research/hypotheses/breakout-followup.json",
+  "interval": {"start": 1778889600, "end_exclusive": 1782864000, "warmup_start": 1778166000, "retained_hours": 1104, "excluded_hours": 0},
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1778889600-1782864000 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20-hour entry with 10-hour channel exit replaced by a fixed 48-hour exit; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "rule": "Exit at the first eligible UTC hourly open on or after actual entry fill timestamp plus 172,800 seconds. With complete hourly data, this is exactly 48 hours after entry. No extra decision-bar lag. The native hard stop and end-of-segment liquidation can occur sooner. Native custom exit priority applies when the time exit and hard stop share a replay timestamp.",
+  "reason": "If an hourly breakout's continuation benefit decays within two days, exiting on a fixed clock may retain more of the early move and reduce repeated tight-channel exits. A fixed duration can truncate persistent trends and hold failed breakouts longer. This is a fixed, unoptimized falsifiable horizon.",
+  "acceptance": "At least eight natural closes with audited data/orders, positive gross P&L above parent, positive stressed net P&L above cash, matched passive and parent, and worst stressed marked drawdown no worse than parent. See common outcome precedence.",
+  "literature": {"source": "Moskowitz, Ooi and Pedersen (2012), Time Series Momentum. The primary study motivates testing continuation and decay. It concerns monthly futures returns.", "url": "https://doi.org/10.1016/j.jfineco.2011.11.003"}
+}

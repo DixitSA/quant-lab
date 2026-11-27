@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-ATR",
+  "candidate": "DonchianAtrExit",
+  "shared_protocol": "research/hypotheses/breakout-followup.json",
+  "interval": {"start": 1775001600, "end_exclusive": 1778889600, "warmup_start": 1774278000, "retained_hours": 1080, "excluded_hours": 0},
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1775001600-1778889600 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20-hour entry with 10-hour channel exit replaced by a monotone 3 x Wilder ATR14 closed-candle ratchet; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "rule": "TA-Lib Wilder ATR14 uses mean of true ranges from rows 1 through 14 to seed at index 14. Then update ATR = (13 * prior ATR + true range) / 14. Start a new position without a ratchet. First eligible update is the fully closed candle that opened at the actual entry fill. For each eligible closed candle j, compute high_j - 3 * ATR_j, raise the ratchet to the maximum of this value and the previous position threshold, and test close_j strictly below the newly updated same-bar threshold. The custom exit fills at the next open. Use no current fill-candle prices to compute the ratchet. Keep the native hard -10% stop and native exit priority specified in the shared protocol.",
+  "reason": "A range-scaled ratchet might let persistent breakouts run through ordinary noise while closing when the reversal exceeds a recent volatility allowance. A ratchet can lock in too little in a sharp reversal or exit too early after a one-bar spike. The effect should appear in post-entry gross P&L rather than an improved entry filter.",
+  "acceptance": "At least eight natural closes with audited data/orders, positive gross P&L above parent, positive stressed net P&L above cash, matched passive and parent, and worst stressed marked drawdown no worse than parent. See common outcome precedence.",
+  "literature": {"source": "Kaminski and Lo (2014), When do stop-loss rules stop losses? The primary study frames conditions under which stopping rules change return and risk.", "url": "https://dspace.mit.edu/entities/publication/bb69ca4b-0cdc-487f-831d-63b2e84fafee"}
+}
