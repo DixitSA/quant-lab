@@ -16,6 +16,34 @@ else:
 
 
 SECRET_DIR = Path("/run/secrets")
+RESEARCH_MAX_AGE = timedelta(hours=2)
+RESEARCH_PHASES = {
+    "screening": ("screening", "Collect through the fixed screening end."),
+    "confirmation": ("confirmation", "Collect wholly new data through the fixed confirmation end."),
+    "review_required": ("review required", "Await independent review of the pending evidence."),
+    "replenishment_required": ("replenishment required", "Continue collecting while the next library is reviewed."),
+    "monitoring": ("Paper-qualified shadow monitoring", "Continue through the fixed 84-day block."),
+    "review_approved_stop": ("review approved stop", "Independent review approved and the research cycle stopped."),
+}
+RESEARCH_DECISIONS = {
+    "PASS": "PASS", "REJECT": "REJECT", "INCONCLUSIVE": "INCONCLUSIVE",
+    "REVIEW_APPROVED": "review approved", "REVIEW_REJECTED": "review rejected",
+}
+REVIEW_STATES = {
+    "idle": "pending",
+    "pending": "pending",
+    "retry_wait": "waiting to retry",
+    "backoff": "paused for backoff",
+    "unhealthy": "unhealthy",
+    "exhausted": "unhealthy (attempt limit reached)",
+    "handoff_ready": "handoff ready",
+    "superseded": "pending (previous request superseded)",
+}
+REVIEW_ERRORS = {
+    "CalledProcessError", "FileNotFoundError", "IntegrityError", "JSONDecodeError", "KeyError", "OSError",
+    "OperationalError", "PermissionError", "SubprocessError", "TimeoutError", "TimeoutExpired", "TypeError",
+    "UnicodeDecodeError", "ValueError",
+}
 
 
 def ledger_coverage(ledger: sqlite3.Connection, report_day: date, today: date) -> str:
@@ -84,7 +112,113 @@ def build_report(state: Path, today: date) -> str:
     return "\n".join([title, *report_lines(state, today)])
 
 
-def build_digest(base: Path, today: date) -> str:
+def utc_status_time(value: str) -> datetime:
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() != timedelta(0):
+        raise ValueError("Expected a UTC timestamp")
+    return stamp
+
+
+def read_status(path: Path) -> dict:
+    with path.open("rb") as source:
+        payload = source.read(16_385)
+    if len(payload) > 16_384:
+        raise ValueError("Oversize status")
+    status = json.loads(payload)
+    if not isinstance(status, dict):
+        raise ValueError("Expected a status object")
+    return status
+
+
+def reviewer_lines(path: Path, status: dict, now: datetime) -> list[str]:
+    try:
+        health = read_status(path)
+        state = REVIEW_STATES[health["state"]]
+        sequence, evidence = status.get("library_sequence"), status.get("pending_evidence_sha256")
+        event = None
+        if status["phase"] == "replenishment_required" and type(sequence) is int:
+            event = f"library-{sequence + 1}"
+        elif status["phase"] == "review_required" and isinstance(evidence, str):
+            event = f"evidence-{evidence}"
+        if event is not None and health.get("event") not in (None, event):
+            return ["Reviewer · pending"]
+        retry_at = health.get("retry_at", 0)
+        if type(retry_at) is not int or retry_at < 0:
+            raise ValueError("Invalid reviewer retry timestamp")
+        retry = datetime.fromtimestamp(retry_at, UTC) if retry_at else None
+    except FileNotFoundError:
+        return ["Reviewer · pending"]
+    except (OSError, OverflowError, KeyError, TypeError, ValueError, RecursionError):
+        return ["ALERT: Reviewer health is unavailable or invalid."]
+
+    calls, error = health.get("calls"), health.get("last_error")
+    call_count = f" · calls {calls}" if type(calls) is int and 0 <= calls <= 1_000_000 else ""
+    lines = [f"Reviewer · {state}{call_count}"]
+    if retry is not None and health["state"] in {"retry_wait", "backoff"}:
+        label = "Next reviewer retry" if retry > now else "Reviewer retry due since"
+        lines.append(f"{label} · {retry:%Y-%m-%d %H:%M} UTC")
+    if isinstance(error, str) and error in REVIEW_ERRORS:
+        lines.append(f"Reviewer last error · {error}")
+    return lines
+
+
+def research_lines(base: Path, now: datetime) -> list[str]:
+    research = base / "research"
+    try:
+        status = read_status(research / "status.json")
+        if type(status["schema_version"]) is not int or status["schema_version"] != 1:
+            raise ValueError("Unsupported status schema")
+        phase, next_step = RESEARCH_PHASES[status["phase"]]
+        updated = utc_status_time(status["updated_at_utc"])
+        if updated > now + timedelta(minutes=1):
+            raise ValueError("Future status")
+        counters = ("cohorts_started", "cohorts_failed", "screening_passes", "confirmation_passes", "observed_candles", "gap_events")
+        if any(type(status[key]) is not int or status[key] < 0 for key in counters):
+            raise ValueError("Invalid evidence counts")
+    except FileNotFoundError:
+        return ["Research status has not been recorded yet."]
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        return ["ALERT: Research status is unavailable or invalid."]
+
+    lines = [f"Phase · {phase}"]
+    if now - updated > RESEARCH_MAX_AGE:
+        lines.insert(0, "ALERT: Research status is stale (over 2 hours old).")
+    candidate, cohort = status.get("candidate"), status.get("cohort")
+    if isinstance(candidate, str) and re.fullmatch(r"[a-z][a-z0-9-]{2,63}", candidate):
+        cohort_label = f" · cohort {cohort}" if type(cohort) is int and 0 <= cohort <= 1_000_000 else ""
+        lines.append(f"Candidate · {candidate}{cohort_label}")
+    lines.extend([
+        f"Cohorts · {status['cohorts_started']} started · {status['cohorts_failed']} failed",
+        f"Evidence · screening passes {status['screening_passes']} · confirmation passes {status['confirmation_passes']}",
+        f"Capture · closed candles {status['observed_candles']} · gap events {status['gap_events']}",
+        f"Status updated · {updated:%Y-%m-%d %H:%M} UTC",
+    ])
+    for key, label in (("latest_closed_open_utc", "Latest observed candle open"),
+                       ("stage_start_utc", "Block start"), ("next_eligible_at_utc", "Next eligible time")):
+        try:
+            stamp = utc_status_time(status.get(key))
+        except (TypeError, ValueError):
+            continue
+        lines.append(f"{label} · {stamp:%Y-%m-%d %H:%M} UTC")
+    hours, planned = status.get("stage_hours_observed"), status.get("stage_hours_planned")
+    if type(hours) is int and type(planned) is int and 0 <= hours <= planned <= 100_000 and planned:
+        lines.append(f"Block progress · {hours}/{planned} closed hours")
+    blocks, passes = status.get("monitoring_blocks_completed"), status.get("monitoring_passes")
+    if (type(blocks) is int and type(passes) is int and 0 <= passes <= blocks <= 1_000_000
+            and (blocks or status["phase"] == "monitoring")):
+        lines.append(f"Monitoring · {blocks} completed · {passes} passed")
+    outcome, net = status.get("latest_decision"), status.get("latest_stressed_net_usd")
+    if isinstance(outcome, str) and outcome in RESEARCH_DECISIONS:
+        lines.append(f"Latest decision · {RESEARCH_DECISIONS[outcome]}")
+    if type(net) in (int, float) and -1e9 <= net <= 1e9:
+        lines.append(f"Latest completed block stressed P&L · {net:+.2f} USD")
+    lines.append(f"Next step · {next_step}")
+    if status["phase"] in {"review_required", "replenishment_required"}:
+        lines.extend(reviewer_lines(research / "review-health.json", status, now))
+    return lines
+
+
+def build_digest(base: Path, today: date, *, now: datetime | None = None) -> str:
     lines = [
         f"Quant Lab paper comparison for {today - timedelta(days=1)} UTC",
         "Independent simulated wallets. Ledger dates show record coverage. Uptime during the report day is unverified.",
@@ -97,6 +231,7 @@ def build_digest(base: Path, today: date) -> str:
             lines.append("ALERT: Paper state unavailable. Coverage, heartbeat and trade figures are unknown.")
         else:
             lines.extend(report_lines(state, today, include_coverage=True))
+    lines.extend(["", "Research cycle", *research_lines(base, now or datetime.now(UTC))])
     return "\n".join(lines)
 
 

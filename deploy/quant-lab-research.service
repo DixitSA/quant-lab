@@ -1,0 +1,14 @@
+[Unit]
+Description=Advance the Quant Lab public-data research cycle
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/quant-lab
+ExecStart=/usr/bin/env -i /usr/bin/python3 -B %h/quant-lab/scripts/research_cycle.py --state-dir %h/quant-lab/state/research
+UMask=0077
+NoNewPrivileges=yes
+Nice=10
+CPUQuota=25%
+MemoryMax=192M
+TasksMax=16
+TimeoutStartSec=150s

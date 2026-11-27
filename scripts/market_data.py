@@ -33,7 +33,7 @@ def utc_iso(seconds):
     return datetime.fromtimestamp(seconds, UTC).isoformat()
 
 
-def normalize(raw, fetched_at):
+def normalize(raw, fetched_at, *, allow_gaps=False):
     payload = json.loads(raw)
     if payload['error'] != []:
         raise ValueError(f"Kraken OHLC error: {payload['error']}")
@@ -51,8 +51,10 @@ def normalize(raw, fetched_at):
         seconds, *values, count = row
         if seconds <= 0 or seconds % HOUR:
             raise ValueError('Candle timestamp is not aligned to the hour')
-        if candles and seconds * 1000 != candles[-1][0] + HOUR * 1000:
-            raise ValueError('Gap, duplicate or out-of-order candle')
+        if candles:
+            interval = seconds * 1000 - candles[-1][0]
+            if interval <= 0 or (interval != HOUR * 1000 and not allow_gaps):
+                raise ValueError('Gap, duplicate or out-of-order candle')
         if any(type(value) not in (str, int, float) for value in values):
             raise ValueError('Invalid OHLCV value')
         open_, high, low, close, vwap, volume = map(float, values)

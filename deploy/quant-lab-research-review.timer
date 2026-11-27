@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Quant Lab research review gates
+
+[Timer]
+OnCalendar=*:0/15
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
