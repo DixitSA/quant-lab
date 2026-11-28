@@ -1,4 +1,8 @@
-# Status · 2026-11-27
+# Status
+
+**Public release preparation · November 28, 2026.** The independently initialized portfolio checkout has its own GPL-3.0 license, public-facing documentation, CI and redacted research inputs. Use its branch for release. The GitHub repository remains private and empty. [Release handoff and résumé wording](public-release.md)
+
+## November 27, 2026
 
 **Unattended research is active on jarvis.** Revision `9e4fc58` runs a persistent hourly public-data collector and an event-driven review timer. At 08:54:53 UTC on November 27 it captured 720 closed Kraken BTC/USD candles and registered `calm-exposure-v1` before its first scoring hour at 09:00 UTC. Screening matures December 11 at 09:00 UTC, with evaluation on the following successful poll. It starts with zero scored hours and zero passing candidates. A second invocation preserved the cohort and observations. Both user timers are enabled with login lingering, and their one-shot services exited 0. The next scheduled ticks were 09:00 UTC for review and 09:05 UTC for capture. The 09:00 New York Telegram digest preview included research progress. All three existing paper workers retained their original processes with zero restarts.
 
