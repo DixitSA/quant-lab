@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-ATR",
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1775001600-1778889600 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20-hour entry with 10-hour channel exit replaced by a monotone 3 x Wilder ATR14 closed-candle ratchet; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "candidate": "DonchianAtrExit",
+  "started_at_utc": "2026-11-27T08:32:19.711653+00:00",
+  "preregistration": "research/hypotheses/breakout-followup-atr.json",
+  "protocol": "research/hypotheses/breakout-followup.json",
+  "revision": "8cffc7d6f8886c5353f338e564e4443cff0d2405",
+  "inputs": {
+    "schema_version": 1,
+    "sha256_lf": {
+      "research/hypotheses/breakout-followup.json": "b4e0b5be8a397985842abe593fd7901c9d905910ebc51526c35b17452eea9f7f",
+      "research/hypotheses/breakout-followup-filter.json": "c214c569d9391023a40030e0e9e4c39e9e82bbdde6bd203cb45e3e576ccb1a48",
+      "research/hypotheses/breakout-followup-atr.json": "2a3be59e1ed58330196d2a362fddc06b3fa7d198f7771e27e9bb9bdc942f7e80",
+      "research/hypotheses/breakout-followup-time.json": "8832d562263552a4c2487a20343ce0ee6b5589d2fb4fc22a1d17721ffba3a4f6",
+      "research/tools/breakout_followup/Followup.py": "5d7ee184b0edf6f7cee5e374ae50fbfdcc629056426e582d36d98dea6e70061e",
+      "research/tools/breakout_followup/prepare.py": "995ac4f510c3d8d141151e523f2b90d7bfd0136cd9b60d806643cea1e1b78973",
+      "research/tools/breakout_followup/replay.py": "ebf40881840634552e4905e1a1c235d4bd1ef74b24cde326a43896e6ab007268",
+      "research/tools/iteration/prepare.py": "ce1629272943260681dd8a5ac1864b9527840e5a2aa284226f93a789f1cf0ec0",
+      "research/tools/iteration/replay.py": "558c4a98141d5d2889727aa1a7c5f033fecb0888aee4615860cd256c54c8adfe",
+      "configs/paper.json": "367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326",
+      "user_data/strategies/DonchianBreakout.py": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+      "uv.lock": "0a8f78d3f3313883c1dcf4c331c003dd1a3cffad859634e8e81c5274ddad5f2c",
+      "research/hypotheses/iteration-data.json": "c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5"
+    },
+    "kraken_metadata": {
+      "kraken-assets.json": {
+        "path": "research/tools/iteration/kraken-assets.json.gz",
+        "source_url": "https://api.kraken.com/0/public/Assets",
+        "sha256": "0e6b3fd66e1dc055613d06e4770401ddbfc17eed7b3946512a69125ea3cf3725"
+      },
+      "kraken-pairs.json": {
+        "path": "research/tools/iteration/kraken-pairs.json.gz",
+        "source_url": "https://api.kraken.com/0/public/AssetPairs?pair=XBTUSD",
+        "sha256": "5dc381d15b5c5b808ba1845b840cc08630bba718fa765fc1a9033b0f818d032a"
+      }
+    }
+  },
+  "environment": {
+    "freqtrade": "2026.10",
+    "ccxt": "4.5.94",
+    "python": "3.12.10",
+    "platform": "Windows"
+  },
+  "source_files": {
+    "XBTUSD_60.csv": {
+      "bytes": 301031,
+      "sha256": "1beb36743a0a357ec997df852fb2750c39ae8ffb18a58b1b45e7471bfc66a4fd"
+    },
+    "BTC_USD-1h.feather": {
+      "bytes": 219370,
+      "sha256": "fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407"
+    }
+  },
+  "source_gaps": [],
+  "evaluation_clock": {
+    "start": 1775001600,
+    "end_exclusive": 1778889600,
+    "warmup_start": 1774278000,
+    "retained_hours": 1080,
+    "excluded_hours": 0,
+    "first_executable": 1775005200,
+    "liquidation_open": 1778886000
+  },
+  "reproduction": "uv run --frozen python research/tools/breakout_followup/replay.py run atr",
+  "local_artifacts": "data/replays/breakout-atr-o3flp2y0",
+  "limitations": "Three short historical validation intervals on one venue and pair. These intervals were unscored for this BTC/USD breakout family. A separate BTC quote and strategy study used some H1 candles as warm-up. The late-2025 input is warm-up only and may overlap previously seen dates. July 2026 or later prices and the final prospective holdout are excluded.",
+  "comparators": "Independent $1,000 wallets with one long spot position and fixed $100 pre-fee stake. Same fee on each actual filled notional. Cash is flat. Passive buys $100 pre-fee of fractional BTC at the first executable open and liquidates at the last open.",
+  "cost_model": "Compute gross P&L before explicit modeled costs using the actual native quantities and fill rates. Net charges 0.8% fee at each fill. Stress retains actual orders, quantities and timestamps, reprices entry +10 bp and exit -10 bp, and applies the same fee to stressed notionals. Mark hourly closes at fee/price-adjusted liquidation value with initial wallet as initial peak. No spread/depth observations. Report turnover, exposure, fills, wins, losses, drawdown, median holding period and profit factor, with an undefined PF represented as null.",
+  "command": [
+    "python",
+    "-I",
+    "-X",
+    "utf8",
+    "research/tools/iteration/replay.py",
+    "--engine",
+    "backtesting",
+    "--config",
+    "paper.json",
+    "--strategy-list",
+    "DonchianBreakout",
+    "DonchianAtrExit",
+    "--strategy-path",
+    "strategy",
+    "--userdir",
+    "user_data",
+    "--datadir",
+    "candles",
+    "--data-format-ohlcv",
+    "feather",
+    "--pairs",
+    "BTC/USD",
+    "--timeframe",
+    "1h",
+    "--timerange",
+    "1775001600-1778886000",
+    "--fee",
+    "0.008",
+    "--cache",
+    "none",
+    "--export",
+    "trades",
+    "--backtest-directory",
+    "export",
+    "--no-color"
+  ],
+  "staged_feather_sha256": "28bfa7d3fb4471207e7c06b4dba23537173306f55a3643d857b17734f7fd5ed2",
+  "engine_exit_code": 0,
+  "engine_log_sha256": "704bc87ff04d9cbeac4a7629e2aa0cdcc9816bab651f8632b11f8f5c59e5da95",
+  "engine_archive": "export/backtest-result-2026-11-27_08-32-25.zip",
+  "engine_archive_sha256": "c7828e89b29e96797ca7216aa1d78f48c474e932b1044591b9ff2d6cd9a2a22e",
+  "results": {
+    "DonchianBreakout": {
+      "gross": {
+        "profit_usd": 0.5667523100000125,
+        "trades": 18,
+        "wins": 6,
+        "losses": 12,
+        "draws": 0,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 1.050606571261632
+      },
+      "median_holding_hours": 24.0,
+      "fee_only": {
+        "profit_usd": -28.23769219044823,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 971.7623078095518,
+        "return_ratio": -0.02823769219044825,
+        "marked_drawdown_ratio": 0.028237814761968294,
+        "turnover_usd": 3600.5555625560014,
+        "fees_usd": 28.804444500448,
+        "adverse_price_cost_usd": 0.0,
+        "exposure_ratio_hourly_closes": 0.462037037037037,
+        "filled_orders": 36,
+        "trades": 18,
+        "wins": 4,
+        "losses": 14,
+        "draws": 0,
+        "win_rate": 0.2222222222222222,
+        "profit_factor": 0.10129066459865832
+      },
+      "stressed": {
+        "profit_usd": -31.838243218985667,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 968.1617567810143,
+        "return_ratio": -0.03183824321898565,
+        "marked_drawdown_ratio": 0.031838365667934077,
+        "turnover_usd": 3600.5555625560014,
+        "fees_usd": 28.804439966429516,
+        "adverse_price_cost_usd": 3.600555562555755,
+        "exposure_ratio_hourly_closes": 0.462037037037037,
+        "filled_orders": 36,
+        "trades": 18,
+        "wins": 4,
+        "losses": 14,
+        "draws": 0,
+        "win_rate": 0.2222222222222222,
+        "profit_factor": 0.069363188029672
+      },
+      "natural_closes": 18,
+      "force_exits": 0,
+      "exit_reasons": {
+        "exit_signal": 18
+      },
+      "trades_sha256": "752a321ab1a425bffd137ee19662a46eabcdcb6e6ca7a7137eaacb92de78a1d6"
+    },
+    "DonchianAtrExit": {
+      "gross": {
+        "profit_usd": 0.6594438469999773,
+        "trades": 19,
+        "wins": 7,
+        "losses": 12,
+        "draws": 0,
+        "win_rate": 0.3684210526315789,
+        "profit_factor": 1.0682829613069618
+      },
+      "median_holding_hours": 21.0,
+      "fee_only": {
+        "profit_usd": -29.745734957567947,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 970.254265042432,
+        "return_ratio": -0.029745734957567938,
+        "marked_drawdown_ratio": 0.02974585752908787,
+        "turnover_usd": 3800.6473505710014,
+        "fees_usd": 30.405178804568,
+        "adverse_price_cost_usd": 0.0,
+        "exposure_ratio_hourly_closes": 0.4009259259259259,
+        "filled_orders": 38,
+        "trades": 19,
+        "wins": 3,
+        "losses": 16,
+        "draws": 0,
+        "win_rate": 0.15789473684210525,
+        "profit_factor": 0.09025295179332522
+      },
+      "stressed": {
+        "profit_usd": -33.546377032588225,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 966.4536229674118,
+        "return_ratio": -0.033546377032588226,
+        "marked_drawdown_ratio": 0.03354649948153676,
+        "turnover_usd": 3800.6473505710014,
+        "fees_usd": 30.405173529017222,
+        "adverse_price_cost_usd": 3.8006473505707845,
+        "exposure_ratio_hourly_closes": 0.4009259259259259,
+        "filled_orders": 38,
+        "trades": 19,
+        "wins": 3,
+        "losses": 16,
+        "draws": 0,
+        "win_rate": 0.15789473684210525,
+        "profit_factor": 0.06528982228665862
+      },
+      "natural_closes": 19,
+      "force_exits": 0,
+      "exit_reasons": {
+        "atr14_ratchet": 19
+      },
+      "trades_sha256": "c77ab2b8627b39e2e20d1410178b4b0d4c92dc73d75542df600bf406138d9fc8"
+    },
+    "cash": {
+      "gross": {
+        "profit_usd": 0,
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": null,
+        "profit_factor": null
+      },
+      "median_holding_hours": null,
+      "fee_only": {
+        "profit_usd": 0,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 1000,
+        "return_ratio": 0.0,
+        "marked_drawdown_ratio": 0.0,
+        "turnover_usd": 0.0,
+        "fees_usd": 0.0,
+        "adverse_price_cost_usd": 0.0,
+        "exposure_ratio_hourly_closes": 0.0,
+        "filled_orders": 0,
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": null,
+        "profit_factor": null
+      },
+      "stressed": {
+        "profit_usd": 0,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 1000,
+        "return_ratio": 0.0,
+        "marked_drawdown_ratio": 0.0,
+        "turnover_usd": 0.0,
+        "fees_usd": 0.0,
+        "adverse_price_cost_usd": 0.0,
+        "exposure_ratio_hourly_closes": 0.0,
+        "filled_orders": 0,
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": null,
+        "profit_factor": null
+      }
+    },
+    "passive": {
+      "gross": {
+        "profit_usd": 15.85051697458502,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "profit_factor": null
+      },
+      "median_holding_hours": 1078.0,
+      "fee_only": {
+        "profit_usd": 14.123712838788379,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 1014.1237128387884,
+        "return_ratio": 0.014123712838788327,
+        "marked_drawdown_ratio": 0.005908392887068792,
+        "turnover_usd": 215.85051697458502,
+        "fees_usd": 1.7268041357966801,
+        "adverse_price_cost_usd": 0.0,
+        "exposure_ratio_hourly_closes": 0.9981481481481481,
+        "filled_orders": 2,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "profit_factor": null
+      },
+      "stressed": {
+        "profit_usd": 13.907989125949598,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 1013.9079891259496,
+        "return_ratio": 0.013907989125949705,
+        "marked_drawdown_ratio": 0.005903732877982182,
+        "turnover_usd": 215.85051697458502,
+        "fees_usd": 1.7266773316608834,
+        "adverse_price_cost_usd": 0.21585051697458368,
+        "exposure_ratio_hourly_closes": 0.9981481481481481,
+        "filled_orders": 2,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "profit_factor": null
+      }
+    }
+  },
+  "validation": {
+    "decision": "REJECT",
+    "checks": {
+      "minimum_natural_closes": true,
+      "positive_gross": true,
+      "gross_beats_parent": true,
+      "stress_beats_cash": false,
+      "stress_beats_parent": false,
+      "stress_beats_passive": false,
+      "stress_marked_drawdown_no_worse": false
+    }
+  },
+  "status": "completed",
+  "review": {
+    "pre_execution_reviewer": "Astra",
+    "pre_execution_decision": "PASS",
+    "reviewed_revision": "8cffc7d6f8886c5353f338e564e4443cff0d2405"
+  },
+  "run_accounting": {
+    "native_pairs_attempted": 1,
+    "native_pairs_completed": 1,
+    "engineering_retries": 0,
+    "raw_report_sha256": "2e2b0d842e65a8084702bc11e73a3d58ffc4b9428d9924692ee4e97f8651ae65"
+  },
+  "coverage": {
+    "rows_per_side": 1080,
+    "warmup_rows_per_side": 201,
+    "excluded_ranges_utc": [],
+    "coverage_fraction": 1
+  },
+  "comparative_change_usd": {
+    "gross_pnl": 0.0926915369999648,
+    "fee_only_fees": 1.6007343041199995,
+    "stressed_pnl": -1.708133813602558,
+    "turnover": 200.09178801500002
+  },
+  "interpretation": "The ATR ratchet increased fills from 36 to 38. Its roughly $0.09 gross advantage was smaller than the incremental modeled cost, and its stressed drawdown and loss exceeded its parent. Matched passive gained money.",
+  "recorded_at_utc": "2026-11-27T08:33:27.157838+00:00",
+  "follow_on": "Reject. Preserve the research-only candidate, record the window as seen for the family, and pause further breakout tuning unless new independent evidence motivates a fixed falsifiable mechanism."
+}

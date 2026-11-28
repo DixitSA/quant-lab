@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "hypothesis_id": "H001",
+  "started_at_utc": "2026-11-27T01:44:26.867658+00:00",
+  "snapshot": {
+    "closed_rows": 720,
+    "dataset_id": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "fetched_at_utc": "2026-11-27T01:40:03.461331+00:00",
+    "first_open_utc": "2026-10-28T01:00:00+00:00",
+    "last_open_utc": "2026-11-27T00:00:00+00:00",
+    "ohlcv_sha256": "5aa6cdb99e5a096792b15db91fc5e1f3244a83a8cb2f6166a81d9b66443ea3a6",
+    "pair": "BTC/USD",
+    "raw_sha256": "58253320f8f180a937903b69d95285b78d3243dd504b4234ca3325c77a4a7d65",
+    "schema_version": 1,
+    "source_url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60",
+    "timeframe": "1h"
+  },
+  "execution": {
+    "engine": "2026.10",
+    "python": "3.12.10",
+    "platform": "Windows",
+    "ccxt": "4.5.94",
+    "source_sha256": {
+      "configs/paper.json": "367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326",
+      "user_data/strategies/BtcTrend.py": "96ca53148ebfd30aa705561cb4818e22457fa359c17cd459d76b7a70619bedf2",
+      "uv.lock": "0a8f78d3f3313883c1dcf4c331c003dd1a3cffad859634e8e81c5274ddad5f2c",
+      "scripts/replay.py": "9f8608ab7a90f05ec8331e90b23f835b2b36a67a9694e62f091b53bd0ad58e63",
+      "scripts/market_data.py": "dd57ab636afaebd3ae0afcb18aa4abf5c9d2a94ebfd79228b6ad3413036ceaf8",
+      "scripts/paper.py": "2a1a507bf4e856bd83db5738523aa6e7da14e926c8c9d4f92a0b3c43da51ad41"
+    },
+    "fee_per_side": 0.008,
+    "warmup_rows": 49,
+    "timerange": "1793325600-1795737600",
+    "start_utc": "2026-10-30T02:00:00+00:00",
+    "end_utc": "2026-11-27T00:00:00+00:00"
+  },
+  "assumptions": [
+    "Rolling snapshot used for an engineering smoke test, with no parameter search or holdout.",
+    "Spot, long or cash. Freqtrade simulates orders from hourly OHLCV using its documented fill and stop rules.",
+    "Fee charged at entry and exit. No spread, slippage, order-book depth or live-fill claims.",
+    "Freqtrade uses current public Kraken market metadata, including trade precision and limits, at replay time.",
+    "Archive digests identify individual exports. Result and trade digests exclude wall-clock run metadata."
+  ],
+  "runs": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-X",
+        "utf8",
+        "-m",
+        "freqtrade",
+        "backtesting",
+        "--config",
+        "paper.json",
+        "--strategy",
+        "BtcTrend",
+        "--strategy-path",
+        "strategy",
+        "--userdir",
+        "user_data",
+        "--datadir",
+        "candles",
+        "--data-format-ohlcv",
+        "json",
+        "--pairs",
+        "BTC/USD",
+        "--timeframe",
+        "1h",
+        "--timerange",
+        "1793325600-1795737600",
+        "--fee",
+        "0.008",
+        "--cache",
+        "none",
+        "--export",
+        "trades",
+        "--backtest-directory",
+        "run-1",
+        "--no-color"
+      ],
+      "archive": "run-1/backtest-result-2026-11-27_01-45-03.zip",
+      "archive_sha256": "48083748c30c64bea33d7520314b17adaeb0d7788d91c23d48d4145fab0eb082",
+      "engine_log_sha256": "86fd4d8efe6c834907e443116344539c371e01992fc27aa785de3796fae76b40",
+      "ohlcv_sha256": "5aa6cdb99e5a096792b15db91fc5e1f3244a83a8cb2f6166a81d9b66443ea3a6",
+      "result": {
+        "trade_count": 9,
+        "trades_sha256": "cfa9b43029af47fac25d4dc396969623e160a5e60c9918e123fcfaa9d161172e",
+        "profit_usd": -20.487333959999997,
+        "return_ratio": -0.020487333959999996,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 979.51266604,
+        "closed_trade_drawdown_ratio": 0.02048733396
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-X",
+        "utf8",
+        "-m",
+        "freqtrade",
+        "backtesting",
+        "--config",
+        "paper.json",
+        "--strategy",
+        "BtcTrend",
+        "--strategy-path",
+        "strategy",
+        "--userdir",
+        "user_data",
+        "--datadir",
+        "candles",
+        "--data-format-ohlcv",
+        "json",
+        "--pairs",
+        "BTC/USD",
+        "--timeframe",
+        "1h",
+        "--timerange",
+        "1793325600-1795737600",
+        "--fee",
+        "0.008",
+        "--cache",
+        "none",
+        "--export",
+        "trades",
+        "--backtest-directory",
+        "run-2",
+        "--no-color"
+      ],
+      "archive": "run-2/backtest-result-2026-11-27_01-45-10.zip",
+      "archive_sha256": "18d15a8b376c7f9165798d909ab723d4285fb8c36a727fe3edf31417c7d95a7c",
+      "engine_log_sha256": "86ad3a9fb7f2511105e5c89374549ac24540d18865388d9bc9764ece8b206691",
+      "ohlcv_sha256": "5aa6cdb99e5a096792b15db91fc5e1f3244a83a8cb2f6166a81d9b66443ea3a6",
+      "result": {
+        "trade_count": 9,
+        "trades_sha256": "cfa9b43029af47fac25d4dc396969623e160a5e60c9918e123fcfaa9d161172e",
+        "profit_usd": -20.487333959999997,
+        "return_ratio": -0.020487333959999996,
+        "starting_balance_usd": 1000,
+        "ending_balance_usd": 979.51266604,
+        "closed_trade_drawdown_ratio": 0.02048733396
+      }
+    }
+  ],
+  "determinism": {
+    "match": true,
+    "result_sha256": [
+      "e45c507c6e9a873b2bd7c5544d51f13e576108303db3216d20e169238db39a82",
+      "e45c507c6e9a873b2bd7c5544d51f13e576108303db3216d20e169238db39a82"
+    ]
+  },
+  "benchmarks": {
+    "cash": {
+      "return_ratio": 0,
+      "ending_balance_usd": 1000
+    },
+    "btc_buy_and_hold_matched_stake": {
+      "stake_usd": 100,
+      "return_ratio": -0.02262543726530812,
+      "ending_balance_usd": 977.3745627346918
+    },
+    "btc_buy_and_hold": {
+      "entry_utc": "2026-10-30T03:00:00+00:00",
+      "entry_open_usd": 76947.4,
+      "exit_utc": "2026-11-27T00:00:00+00:00",
+      "exit_open_usd": 60498.0,
+      "return_ratio": -0.22625437265308124,
+      "ending_balance_usd": 773.7456273469188,
+      "assumptions": "All starting cash, fractional BTC, same per-side fee, no spread or slippage."
+    }
+  },
+  "status": "completed"
+}

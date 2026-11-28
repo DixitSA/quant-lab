@@ -1,0 +1,1017 @@
+{
+  "schema_version": 1,
+  "evidence": "research/experiments/donchian-entry-72-amendment-1.json",
+  "evidence_sha256_lf": "033408af7f35db80cf062e9264d55d0520ee76390e2e0c1c565f8f238bb4ea24",
+  "feature_source_sha256": "6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66",
+  "method": {
+    "scope": "Four saved 2025 validation segments only. Zero new strategy runs or threshold searches.",
+    "matching": "Within each fold reserve exact entry timestamps; pair remaining positively overlapping holding intervals one-to-one in parent then child entry order. A close touching another open is not an overlap. Unmatched fills may overlap already matched fills.",
+    "pnl": "Gross price P&L equals sold less bought notional. Fee net charges 0.8% per side. Stressed net applies 0.10% adverse price per side before fees to the same fills. Winners and losers are strictly positive or negative in their indicated model.",
+    "features": "One hour before entry is the decision candle open; that candle closes at entry. UTC bins use its close time. ATR24 is the simple mean of true ranges for the 24 candles before the decision candle, divided by the prior close. SMA200 uses the 200 closes through the decision close. Volume compares the decision candle with the preceding 20-volume mean.",
+    "gaps": "Required OHLCV hours must all exist in the frozen archive. Earlier uninterrupted hours may precede a replay fold. A gap produces a missing value for the affected feature. No imputation.",
+    "limits": "The four retained folds and outcome-conditioned groups are exploratory. Fills also depend on each wallet being flat; unmatched fills do not prove the alternate breakout signal was absent. No holdout or 2026 candle used."
+  },
+  "folds": {
+    "2025-Q1": {
+      "selection": {
+        "start": "2025-01-28T19:00:00+00:00",
+        "end_exclusive": "2025-04-01T00:00:00+00:00",
+        "retained_hours": 1493
+      },
+      "archive": "data/replays/donchian72-n8y5dzr4/2025-Q1/export/backtest-result-2026-11-27_08-15-45.zip",
+      "archive_sha256": "214607180c6092bbcbb5691dfea338662215ede0b4b1df8a2d4846095d3b3da7",
+      "trade_sha256": {
+        "DonchianBreakout": "a5443b0468b477d6eff5edb62ca4d9d0be2c747610fa1c43c649472c4f33ed41",
+        "Donchian72": "d450c2d7f0959406b54142b0ec71f052a606797f748fb627f04b59e3f2f30d82"
+      },
+      "counts": {
+        "DonchianBreakout": {
+          "exact": 2,
+          "overlap": 6,
+          "unmatched": 11
+        },
+        "Donchian72": {
+          "exact": 2,
+          "overlap": 6,
+          "unmatched": 0
+        }
+      },
+      "stressed_net_by_match_usd": {
+        "DonchianBreakout": {
+          "exact": 2.1113734252743654,
+          "overlap": -4.527219998160859,
+          "unmatched": -29.52506418569972
+        },
+        "Donchian72": {
+          "exact": 2.1113734252743654,
+          "overlap": -13.941229296024375,
+          "unmatched": 0.0
+        }
+      },
+      "unmatched_with_any_overlap": {
+        "DonchianBreakout": 0,
+        "Donchian72": 0
+      },
+      "overlapping_nonexact_entries": [
+        {
+          "parent_entry_utc": "2025-01-29T20:00:00+00:00",
+          "child_entry_utc": "2025-01-30T04:00:00+00:00",
+          "delay_hours": 8
+        },
+        {
+          "parent_entry_utc": "2025-02-10T09:00:00+00:00",
+          "child_entry_utc": "2025-02-11T06:00:00+00:00",
+          "delay_hours": 21
+        },
+        {
+          "parent_entry_utc": "2025-02-14T04:00:00+00:00",
+          "child_entry_utc": "2025-02-14T18:00:00+00:00",
+          "delay_hours": 14
+        },
+        {
+          "parent_entry_utc": "2025-03-14T11:00:00+00:00",
+          "child_entry_utc": "2025-03-14T16:00:00+00:00",
+          "delay_hours": 5
+        },
+        {
+          "parent_entry_utc": "2025-03-19T09:00:00+00:00",
+          "child_entry_utc": "2025-03-19T19:00:00+00:00",
+          "delay_hours": 10
+        },
+        {
+          "parent_entry_utc": "2025-03-23T10:00:00+00:00",
+          "child_entry_utc": "2025-03-23T17:00:00+00:00",
+          "delay_hours": 7
+        }
+      ]
+    },
+    "2025-Q2": {
+      "selection": {
+        "start": "2025-04-01T00:00:00+00:00",
+        "end_exclusive": "2025-07-01T00:00:00+00:00",
+        "retained_hours": 2184
+      },
+      "archive": "data/replays/donchian72-n8y5dzr4/2025-Q2/export/backtest-result-2026-11-27_08-15-50.zip",
+      "archive_sha256": "b358ba3b0245accc15a509d68d80a368afd52ce74a608bb76cc39c3bb1a26c12",
+      "trade_sha256": {
+        "DonchianBreakout": "62b38b69066718b4e6afb2a3627fced621a2765896a7bb347baafd1a893d84de",
+        "Donchian72": "51c28578e9e95ee61c8bc9144590290ffcee60adf3a69803a8e0f0e31272136a"
+      },
+      "counts": {
+        "DonchianBreakout": {
+          "exact": 9,
+          "overlap": 10,
+          "unmatched": 19
+        },
+        "Donchian72": {
+          "exact": 9,
+          "overlap": 10,
+          "unmatched": 0
+        }
+      },
+      "stressed_net_by_match_usd": {
+        "DonchianBreakout": {
+          "exact": -6.322302110892707,
+          "overlap": -11.117541003253905,
+          "unmatched": -52.72766457801612
+        },
+        "Donchian72": {
+          "exact": -6.322302110892707,
+          "overlap": -21.3331667789338,
+          "unmatched": 0.0
+        }
+      },
+      "unmatched_with_any_overlap": {
+        "DonchianBreakout": 0,
+        "Donchian72": 0
+      },
+      "overlapping_nonexact_entries": [
+        {
+          "parent_entry_utc": "2025-04-11T10:00:00+00:00",
+          "child_entry_utc": "2025-04-11T18:00:00+00:00",
+          "delay_hours": 8
+        },
+        {
+          "parent_entry_utc": "2025-04-19T04:00:00+00:00",
+          "child_entry_utc": "2025-04-19T14:00:00+00:00",
+          "delay_hours": 10
+        },
+        {
+          "parent_entry_utc": "2025-04-25T00:00:00+00:00",
+          "child_entry_utc": "2025-04-25T15:00:00+00:00",
+          "delay_hours": 15
+        },
+        {
+          "parent_entry_utc": "2025-05-01T10:00:00+00:00",
+          "child_entry_utc": "2025-05-01T11:00:00+00:00",
+          "delay_hours": 1
+        },
+        {
+          "parent_entry_utc": "2025-05-06T23:00:00+00:00",
+          "child_entry_utc": "2025-05-07T00:00:00+00:00",
+          "delay_hours": 1
+        },
+        {
+          "parent_entry_utc": "2025-05-18T06:00:00+00:00",
+          "child_entry_utc": "2025-05-18T14:00:00+00:00",
+          "delay_hours": 8
+        },
+        {
+          "parent_entry_utc": "2025-05-20T20:00:00+00:00",
+          "child_entry_utc": "2025-05-21T05:00:00+00:00",
+          "delay_hours": 9
+        },
+        {
+          "parent_entry_utc": "2025-06-16T04:00:00+00:00",
+          "child_entry_utc": "2025-06-16T05:00:00+00:00",
+          "delay_hours": 1
+        },
+        {
+          "parent_entry_utc": "2025-06-23T19:00:00+00:00",
+          "child_entry_utc": "2025-06-23T23:00:00+00:00",
+          "delay_hours": 4
+        },
+        {
+          "parent_entry_utc": "2025-06-28T16:00:00+00:00",
+          "child_entry_utc": "2025-06-29T11:00:00+00:00",
+          "delay_hours": 19
+        }
+      ]
+    },
+    "2025-Q3": {
+      "selection": {
+        "start": "2025-07-01T00:00:00+00:00",
+        "end_exclusive": "2025-08-28T09:00:00+00:00",
+        "retained_hours": 1401
+      },
+      "archive": "data/replays/donchian72-n8y5dzr4/2025-Q3/export/backtest-result-2026-11-27_08-15-55.zip",
+      "archive_sha256": "7061b2e3eec9b52353e6cb46949ec44a2976157a8c2aa1b94997d52a312abe49",
+      "trade_sha256": {
+        "DonchianBreakout": "aaa871c6e9e83b16dbbfad13ebe5089173e99fd79158c015dd27a02f701dea92",
+        "Donchian72": "5efe125b79cbc36c844747602015f6277f256493e512c5e14c777bef9de0414a"
+      },
+      "counts": {
+        "DonchianBreakout": {
+          "exact": 4,
+          "overlap": 8,
+          "unmatched": 15
+        },
+        "Donchian72": {
+          "exact": 4,
+          "overlap": 8,
+          "unmatched": 0
+        }
+      },
+      "stressed_net_by_match_usd": {
+        "DonchianBreakout": {
+          "exact": -2.62457194426797,
+          "overlap": -8.83323915731053,
+          "unmatched": -36.20557417073401
+        },
+        "Donchian72": {
+          "exact": -2.62457194426797,
+          "overlap": -19.329639691027296,
+          "unmatched": 0.0
+        }
+      },
+      "unmatched_with_any_overlap": {
+        "DonchianBreakout": 0,
+        "Donchian72": 0
+      },
+      "overlapping_nonexact_entries": [
+        {
+          "parent_entry_utc": "2025-07-02T08:00:00+00:00",
+          "child_entry_utc": "2025-07-02T17:00:00+00:00",
+          "delay_hours": 9
+        },
+        {
+          "parent_entry_utc": "2025-07-09T13:00:00+00:00",
+          "child_entry_utc": "2025-07-09T20:00:00+00:00",
+          "delay_hours": 7
+        },
+        {
+          "parent_entry_utc": "2025-07-13T12:00:00+00:00",
+          "child_entry_utc": "2025-07-14T03:00:00+00:00",
+          "delay_hours": 15
+        },
+        {
+          "parent_entry_utc": "2025-07-17T19:00:00+00:00",
+          "child_entry_utc": "2025-07-17T22:00:00+00:00",
+          "delay_hours": 3
+        },
+        {
+          "parent_entry_utc": "2025-07-22T12:00:00+00:00",
+          "child_entry_utc": "2025-07-22T19:00:00+00:00",
+          "delay_hours": 7
+        },
+        {
+          "parent_entry_utc": "2025-07-26T00:00:00+00:00",
+          "child_entry_utc": "2025-07-27T23:00:00+00:00",
+          "delay_hours": 47
+        },
+        {
+          "parent_entry_utc": "2025-08-13T11:00:00+00:00",
+          "child_entry_utc": "2025-08-13T20:00:00+00:00",
+          "delay_hours": 9
+        },
+        {
+          "parent_entry_utc": "2025-08-28T05:00:00+00:00",
+          "child_entry_utc": "2025-08-28T07:00:00+00:00",
+          "delay_hours": 2
+        }
+      ]
+    },
+    "2025-Q4": {
+      "selection": {
+        "start": "2025-11-04T22:00:00+00:00",
+        "end_exclusive": "2026-01-01T00:00:00+00:00",
+        "retained_hours": 1370
+      },
+      "archive": "data/replays/donchian72-n8y5dzr4/2025-Q4/export/backtest-result-2026-11-27_08-16-00.zip",
+      "archive_sha256": "8866f5b4f3cbaeab905a236e99d824001999353c01d96a56c30a1476233f8557",
+      "trade_sha256": {
+        "DonchianBreakout": "ec2b17dff72e397d4225597300d4025dc6206a041c04046d917b13a114f162cd",
+        "Donchian72": "30d7ddac1f2ede1265180dcadaa7fff7aae77a5b803458e31e42ffed84d8e0ef"
+      },
+      "counts": {
+        "DonchianBreakout": {
+          "exact": 5,
+          "overlap": 4,
+          "unmatched": 15
+        },
+        "Donchian72": {
+          "exact": 5,
+          "overlap": 4,
+          "unmatched": 0
+        }
+      },
+      "stressed_net_by_match_usd": {
+        "DonchianBreakout": {
+          "exact": -15.162379546147733,
+          "overlap": 1.0617807932453047,
+          "unmatched": -48.143330455390085
+        },
+        "Donchian72": {
+          "exact": -15.162379546147733,
+          "overlap": -11.083971094362425,
+          "unmatched": 0.0
+        }
+      },
+      "unmatched_with_any_overlap": {
+        "DonchianBreakout": 0,
+        "Donchian72": 0
+      },
+      "overlapping_nonexact_entries": [
+        {
+          "parent_entry_utc": "2025-11-09T14:00:00+00:00",
+          "child_entry_utc": "2025-11-09T19:00:00+00:00",
+          "delay_hours": 5
+        },
+        {
+          "parent_entry_utc": "2025-11-23T02:00:00+00:00",
+          "child_entry_utc": "2025-11-24T18:00:00+00:00",
+          "delay_hours": 40
+        },
+        {
+          "parent_entry_utc": "2025-12-02T14:00:00+00:00",
+          "child_entry_utc": "2025-12-03T03:00:00+00:00",
+          "delay_hours": 13
+        },
+        {
+          "parent_entry_utc": "2025-12-29T01:00:00+00:00",
+          "child_entry_utc": "2025-12-29T04:00:00+00:00",
+          "delay_hours": 3
+        }
+      ]
+    }
+  },
+  "totals": {
+    "DonchianBreakout": {
+      "exact": {
+        "trades": 20,
+        "forced_exits": 0,
+        "gross_usd": {
+          "sum": 14.128985836999988,
+          "median": 0.30735207350000593,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 11,
+          "losses": 9,
+          "median_loss": -1.6577654309999872,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -17.98388442515207,
+          "median": -1.2950950658399947,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 5,
+          "losses": 15,
+          "median_loss": -2.226265756415998,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -21.997880176034045,
+          "median": -1.4953984994408813,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 5,
+          "losses": 15,
+          "median_loss": -2.4256394644999517,
+          "draws": 0
+        }
+      },
+      "overlap": {
+        "trades": 28,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": 27.228367214000016,
+          "median": 0.8718908264999996,
+          "min": -0.9076527210000052,
+          "max": 5.371357763999981,
+          "wins": 21,
+          "losses": 7,
+          "median_loss": -0.7630754779999904,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -17.789236702816055,
+          "median": -0.7350740871040031,
+          "min": -2.500375961280014,
+          "max": 3.7284003483199655,
+          "wins": 8,
+          "losses": 20,
+          "median_loss": -1.4495877401840076,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -23.41621936547999,
+          "median": -0.9359377261778761,
+          "min": -2.6994736275367757,
+          "max": 3.5230736422221014,
+          "wins": 7,
+          "losses": 21,
+          "median_loss": -1.5999840553039206,
+          "draws": 0
+        }
+      },
+      "unmatched": {
+        "trades": 60,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": -59.13398495699988,
+          "median": -0.9109498410000043,
+          "min": -4.301585442000004,
+          "max": 2.1303149559999923,
+          "wins": 5,
+          "losses": 55,
+          "median_loss": -0.9625362530000103,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -154.66036305563193,
+          "median": -2.5036503291360077,
+          "min": -5.86716706699201,
+          "max": 0.5132857141759928,
+          "wins": 1,
+          "losses": 59,
+          "median_loss": -2.5361484350400048,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -166.60163338983995,
+          "median": -2.7027451777517157,
+          "min": -6.062899182799526,
+          "max": 0.31117410146764257,
+          "wins": 1,
+          "losses": 59,
+          "median_loss": -2.735210357877591,
+          "draws": 0
+        },
+        "largest_stressed_winner": {
+          "entry_utc": "2025-03-04T20:00:00+00:00",
+          "exit_utc": "2025-03-06T13:00:00+00:00",
+          "gross_usd": 2.1303149559999923,
+          "fee_net_usd": 0.5132857141759928,
+          "stressed_net_usd": 0.31117410146764257
+        }
+      },
+      "matched": {
+        "trades": 48,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": 41.357353051000004,
+          "median": 0.6650124574999978,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 32,
+          "losses": 16,
+          "median_loss": -0.8091104364999921,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -35.773121127968125,
+          "median": -0.9403006301119987,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 13,
+          "losses": 35,
+          "median_loss": -1.509014400239991,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -45.414099541514034,
+          "median": -1.14095944596383,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 12,
+          "losses": 36,
+          "median_loss": -1.7048038364313527,
+          "draws": 0
+        },
+        "largest_stressed_winner": {
+          "entry_utc": "2025-04-21T01:00:00+00:00",
+          "exit_utc": "2025-04-24T04:00:00+00:00",
+          "gross_usd": 7.1218316989999835,
+          "fee_net_usd": 5.464861915311985,
+          "stressed_net_usd": 5.257797667004596
+        }
+      },
+      "all": {
+        "trades": 108,
+        "forced_exits": 2,
+        "gross_usd": {
+          "sum": -17.776631905999878,
+          "median": -0.5716904559999918,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 37,
+          "losses": 71,
+          "median_loss": -0.9437134500000042,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -190.43348418360006,
+          "median": -2.167112371735996,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 14,
+          "losses": 94,
+          "median_loss": -2.327495654591999,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -212.01573293135397,
+          "median": -2.366544684726634,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 13,
+          "losses": 95,
+          "median_loss": -2.522281517481588,
+          "draws": 0
+        }
+      }
+    },
+    "Donchian72": {
+      "exact": {
+        "trades": 20,
+        "forced_exits": 0,
+        "gross_usd": {
+          "sum": 14.128985836999988,
+          "median": 0.30735207350000593,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 11,
+          "losses": 9,
+          "median_loss": -1.6577654309999872,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -17.98388442515207,
+          "median": -1.2950950658399947,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 5,
+          "losses": 15,
+          "median_loss": -2.226265756415998,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -21.997880176034045,
+          "median": -1.4953984994408813,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 5,
+          "losses": 15,
+          "median_loss": -2.4256394644999517,
+          "draws": 0
+        }
+      },
+      "overlap": {
+        "trades": 28,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": -15.427016388999974,
+          "median": -0.7212336789999938,
+          "min": -2.800376319999998,
+          "max": 2.155735059999998,
+          "wins": 6,
+          "losses": 22,
+          "median_loss": -0.7675614740000043,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -60.103342660303994,
+          "median": -2.3154584055679948,
+          "min": -4.377968680960009,
+          "max": 0.5384899509920018,
+          "wins": 1,
+          "losses": 27,
+          "median_loss": -2.3243996361599955,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -65.6880068603479,
+          "median": -2.5147422662584162,
+          "min": -4.575190129090558,
+          "max": 0.3363515582464771,
+          "wins": 1,
+          "losses": 27,
+          "median_loss": -2.523674372667827,
+          "draws": 0
+        }
+      },
+      "unmatched": {
+        "trades": 0,
+        "forced_exits": 0,
+        "gross_usd": {
+          "sum": 0.0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "wins": 0,
+          "losses": 0,
+          "median_loss": null,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": 0.0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "wins": 0,
+          "losses": 0,
+          "median_loss": null,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": 0.0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "wins": 0,
+          "losses": 0,
+          "median_loss": null,
+          "draws": 0
+        },
+        "largest_stressed_winner": null
+      },
+      "matched": {
+        "trades": 48,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": -1.298030551999986,
+          "median": -0.5875644049999948,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 17,
+          "losses": 31,
+          "median_loss": -1.04877015000001,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -78.08722708545606,
+          "median": -2.182854265343998,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 6,
+          "losses": 42,
+          "median_loss": -2.3147614038079993,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -87.68588703638194,
+          "median": -2.3822701984022316,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 6,
+          "losses": 42,
+          "median_loss": -2.5140458386652966,
+          "draws": 0
+        },
+        "largest_stressed_winner": {
+          "entry_utc": "2025-04-21T01:00:00+00:00",
+          "exit_utc": "2025-04-24T04:00:00+00:00",
+          "gross_usd": 7.1218316989999835,
+          "fee_net_usd": 5.464861915311985,
+          "stressed_net_usd": 5.257797667004596
+        }
+      },
+      "all": {
+        "trades": 48,
+        "forced_exits": 1,
+        "gross_usd": {
+          "sum": -1.298030551999986,
+          "median": -0.5875644049999948,
+          "min": -4.5359602260000145,
+          "max": 7.1218316989999835,
+          "wins": 17,
+          "losses": 31,
+          "median_loss": -1.04877015000001,
+          "draws": 0
+        },
+        "fee_net_usd": {
+          "sum": -78.08722708545606,
+          "median": -2.182854265343998,
+          "min": -6.099668423712018,
+          "max": 5.464861915311985,
+          "wins": 6,
+          "losses": 42,
+          "median_loss": -2.3147614038079993,
+          "draws": 0
+        },
+        "stressed_net_usd": {
+          "sum": -87.68588703638194,
+          "median": -2.3822701984022316,
+          "min": -6.2951682361077985,
+          "max": 5.257797667004596,
+          "wins": 6,
+          "losses": 42,
+          "median_loss": -2.5140458386652966,
+          "draws": 0
+        }
+      }
+    }
+  },
+  "attribution": {
+    "identical_exact_pairs": 20,
+    "nonexact_entry_delays_hours": {
+      "min": 1,
+      "median": 8.0,
+      "max": 47
+    },
+    "paired_outcomes_after_delay": {
+      "gross_usd": {
+        "loss_to_loss": 7,
+        "win_to_loss": 15,
+        "win_to_win": 6
+      },
+      "fee_net_usd": {
+        "loss_to_loss": 20,
+        "win_to_loss": 7,
+        "win_to_win": 1
+      },
+      "stressed_net_usd": {
+        "loss_to_loss": 21,
+        "win_to_loss": 6,
+        "win_to_win": 1
+      }
+    },
+    "largest_stressed_win_to_loss": {
+      "DonchianBreakout": {
+        "entry_utc": "2025-12-02T14:00:00+00:00",
+        "exit_utc": "2025-12-03T15:00:00+00:00",
+        "gross_usd": 5.371357763999981,
+        "fee_net_usd": 3.7284003483199655,
+        "stressed_net_usd": 3.5230736422221014
+      },
+      "Donchian72": {
+        "entry_utc": "2025-12-03T03:00:00+00:00",
+        "exit_utc": "2025-12-03T15:00:00+00:00",
+        "gross_usd": -0.4316340400000058,
+        "fee_net_usd": -2.0281693952000097,
+        "stressed_net_usd": -2.2277397676723183
+      }
+    },
+    "worst_avoided_gross_trade": {
+      "entry_utc": "2025-12-17T15:00:00+00:00",
+      "exit_utc": "2025-12-17T19:00:00+00:00",
+      "gross_usd": -4.301585442000004,
+      "fee_net_usd": -5.86716706699201,
+      "stressed_net_usd": -6.062899182799526
+    },
+    "worst_avoided_stressed_trade": {
+      "entry_utc": "2025-12-17T15:00:00+00:00",
+      "exit_utc": "2025-12-17T19:00:00+00:00",
+      "gross_usd": -4.301585442000004,
+      "fee_net_usd": -5.86716706699201,
+      "stressed_net_usd": -6.062899182799526
+    }
+  },
+  "signal_profiles_by_stressed_outcome": {
+    "DonchianBreakout_matched": {
+      "winners": {
+        "trades": 12,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 3,
+            "08\u201315": 6,
+            "16\u201323": 3,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 7,
+            "0.5\u2013<1%": 5,
+            "1\u2013<1.8%": 0,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.0046632281919488285
+          },
+          "decision_close_vs_sma_200": {
+            "below": 4,
+            "at_or_above": 7,
+            "missing": 1,
+            "median_observed": 0.0062336522854180565
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 1,
+            "1\u2013<2x": 3,
+            ">=2x": 8,
+            "missing": 0,
+            "median_observed": 2.2855078687167687
+          }
+        }
+      },
+      "losers": {
+        "trades": 36,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 12,
+            "08\u201315": 14,
+            "16\u201323": 10,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 21,
+            "0.5\u2013<1%": 14,
+            "1\u2013<1.8%": 1,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.004562402382394094
+          },
+          "decision_close_vs_sma_200": {
+            "below": 7,
+            "at_or_above": 28,
+            "missing": 1,
+            "median_observed": 0.009515254175288979
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 5,
+            "1\u2013<2x": 10,
+            ">=2x": 21,
+            "missing": 0,
+            "median_observed": 2.665002497510609
+          }
+        }
+      }
+    },
+    "DonchianBreakout_unmatched": {
+      "winners": {
+        "trades": 1,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 0,
+            "08\u201315": 0,
+            "16\u201323": 1,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 0,
+            "0.5\u2013<1%": 0,
+            "1\u2013<1.8%": 1,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.015451457283653668
+          },
+          "decision_close_vs_sma_200": {
+            "below": 0,
+            "at_or_above": 1,
+            "missing": 0,
+            "median_observed": 0.01353605694286153
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 0,
+            "1\u2013<2x": 0,
+            ">=2x": 1,
+            "missing": 0,
+            "median_observed": 2.088131337486043
+          }
+        }
+      },
+      "losers": {
+        "trades": 59,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 11,
+            "08\u201315": 30,
+            "16\u201323": 18,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 30,
+            "0.5\u2013<1%": 24,
+            "1\u2013<1.8%": 5,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.004989264594753469
+          },
+          "decision_close_vs_sma_200": {
+            "below": 32,
+            "at_or_above": 25,
+            "missing": 2,
+            "median_observed": -0.0014041722788450395
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 18,
+            "1\u2013<2x": 18,
+            ">=2x": 23,
+            "missing": 0,
+            "median_observed": 1.6143387354547785
+          }
+        }
+      }
+    },
+    "Donchian72_matched": {
+      "winners": {
+        "trades": 6,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 2,
+            "08\u201315": 1,
+            "16\u201323": 3,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 6,
+            "0.5\u2013<1%": 0,
+            "1\u2013<1.8%": 0,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.003295618216399805
+          },
+          "decision_close_vs_sma_200": {
+            "below": 1,
+            "at_or_above": 5,
+            "missing": 0,
+            "median_observed": 0.01929456307862909
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 0,
+            "1\u2013<2x": 0,
+            ">=2x": 6,
+            "missing": 0,
+            "median_observed": 4.33601704778126
+          }
+        }
+      },
+      "losers": {
+        "trades": 42,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 13,
+            "08\u201315": 11,
+            "16\u201323": 18,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 23,
+            "0.5\u2013<1%": 18,
+            "1\u2013<1.8%": 1,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": 0.004790749953731738
+          },
+          "decision_close_vs_sma_200": {
+            "below": 5,
+            "at_or_above": 35,
+            "missing": 2,
+            "median_observed": 0.019325044177878947
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 2,
+            "1\u2013<2x": 9,
+            ">=2x": 31,
+            "missing": 0,
+            "median_observed": 2.970987026017768
+          }
+        }
+      }
+    },
+    "Donchian72_unmatched": {
+      "winners": {
+        "trades": 0,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 0,
+            "08\u201315": 0,
+            "16\u201323": 0,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 0,
+            "0.5\u2013<1%": 0,
+            "1\u2013<1.8%": 0,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": null
+          },
+          "decision_close_vs_sma_200": {
+            "below": 0,
+            "at_or_above": 0,
+            "missing": 0,
+            "median_observed": null
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 0,
+            "1\u2013<2x": 0,
+            ">=2x": 0,
+            "missing": 0,
+            "median_observed": null
+          }
+        }
+      },
+      "losers": {
+        "trades": 0,
+        "features": {
+          "decision_close_utc_hour": {
+            "00\u201307": 0,
+            "08\u201315": 0,
+            "16\u201323": 0,
+            "missing": 0
+          },
+          "prior_atr_24_fraction": {
+            "<0.5%": 0,
+            "0.5\u2013<1%": 0,
+            "1\u2013<1.8%": 0,
+            ">=1.8%": 0,
+            "missing": 0,
+            "median_observed": null
+          },
+          "decision_close_vs_sma_200": {
+            "below": 0,
+            "at_or_above": 0,
+            "missing": 0,
+            "median_observed": null
+          },
+          "decision_volume_vs_prior_mean_20": {
+            "<1x": 0,
+            "1\u2013<2x": 0,
+            ">=2x": 0,
+            "missing": 0,
+            "median_observed": null
+          }
+        }
+      }
+    }
+  }
+}

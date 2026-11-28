@@ -1,0 +1,65 @@
+{
+  "name": "DonchianBreakout",
+  "version": 1,
+  "source": "user_data/strategies/DonchianBreakout.py",
+  "source_sha256_lf": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+  "status": "Backtested",
+  "scope": "engineering smoke and paired historical baseline",
+  "hypothesis": "research/hypotheses/hourly-candidates.json",
+  "design_reference": "docs/strategy-sources.md",
+  "venue": "kraken",
+  "markets": [
+    "BTC/USD spot"
+  ],
+  "timeframes": [
+    "1h"
+  ],
+  "features": [
+    "prior closed-bar highs and lows",
+    "current closed-bar close",
+    "positive volume"
+  ],
+  "parameters": {
+    "entry_prior_high_bars": 20,
+    "exit_prior_low_bars": 10,
+    "startup_candles": 49,
+    "stoploss_fraction": -0.1,
+    "short_allowed": false,
+    "fee_per_side": 0.008
+  },
+  "experiments": [
+    "research/experiments/hourly-candidates.json",
+    "research/experiments/donchian-entry-72-amendment-1.json"
+  ],
+  "out_of_sample": null,
+  "forward_performance": null,
+  "approval": {
+    "independent_strategy_validation": false,
+    "live": false
+  },
+  "weaknesses": [
+    "Breakouts can fail repeatedly during mean-reverting conditions, and the short exit channel can increase turnover.",
+    "The paired historical replay covered contiguous segments totaling 73.6% of the 2025 UTC calendar. Independent holdout evidence is outstanding.",
+    "Simulated fill stress reprices fixed orders. Historical spread, slippage, depth and market impact remain unmeasured."
+  ],
+  "history": [
+    {
+      "step": "Proposed",
+      "evidence": "research/hypotheses/hourly-candidates.json"
+    },
+    {
+      "step": "Implemented",
+      "evidence": "tests/test_candidates.py"
+    },
+    {
+      "step": "Backtested",
+      "evidence": "research/experiments/hourly-candidates.json"
+    },
+    {
+      "step": "Backtested",
+      "date": "2026-11-27",
+      "evidence": "research/experiments/donchian-entry-72-amendment-1.json",
+      "role": "Unchanged 20/10 baseline in the paired historical trial."
+    }
+  ]
+}

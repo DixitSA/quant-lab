@@ -1,0 +1,12 @@
+[Unit]
+Description=Send the Quant Lab daily paper report
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/quant-lab
+LoadCredential=telegram_bot_token:%h/.config/quant-lab/telegram/telegram_bot_token
+LoadCredential=telegram_chat_id:%h/.config/quant-lab/telegram/telegram_chat_id
+ExecStart=%h/quant-lab/.venv/bin/python -B %h/quant-lab/scripts/daily_report.py --state-dir %h/quant-lab/state --all-strategies --send
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=60s

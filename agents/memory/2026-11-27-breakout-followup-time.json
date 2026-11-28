@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "BREAKOUT-FOLLOWUP-TIME",
+  "hypothesis": "If an hourly breakout's continuation benefit decays within two days, exiting on a fixed clock may retain more of the early move and reduce repeated tight-channel exits. A fixed duration can truncate persistent trends and hold failed breakouts longer. This is a fixed, unoptimized falsifiable horizon.",
+  "context": "One preregistered BTC/USD hourly Kraken spot replay from 2026-05-16 to 2026-07-01 UTC exclusive with the unchanged 20/10 parent. Full real-hour coverage and 201 warm-up rows, $1,000 wallets, $100 stake, 0.8% per fill and 10 bp adverse-price overlay. No stacking or final holdout.",
+  "trial": {
+    "dataset": "Kraken XBTUSD Feather SHA-256 fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407",
+    "window": "1778889600-1782864000 UTC exclusive end; 201 real warm-up rows",
+    "strategy": "DonchianBreakout 20-hour entry with 10-hour channel exit replaced by a fixed 48-hour exit; source frozen in breakout-followup-lock.json",
+    "execution": "Freqtrade 2026.10 / CCXT 4.5.94; 0.008 fee per fill plus 0.001 price stress per side; shared protocol"
+  },
+  "outcome": "REJECT. 10 natural closes. Child versus parent gross USD -1.20 vs -3.02. Stressed net USD -19.19 vs -20.99, passive -27.55, cash 0.00. All 10 candidate exits occurred at the exact 48-hour clock. The candidate improved gross P&L by $1.81 against its parent at the same order count but still lost before costs and under stress. Cash led.",
+  "untested": "Historical spread, depth and slippage were unmeasured. One short single-market interval cannot establish performance across regimes, venues or prospective observations.",
+  "evidence": {
+    "path": "research/experiments/breakout-followup-time.json",
+    "sha256": "5658a64bc520202176b047988e4cbbb8a4b74031752e64c7cdf3972aea91581d"
+  },
+  "next_change": "Pause breakout parameter testing. Keep the holdout sealed. Evaluate a new mechanism only if new independent data or diagnostic evidence addresses the gross advantage and cost hurdle.",
+  "acceptance": "Preregister one rule and fresh UTC data before scoring. Require positive gross above its fixed parent and positive stressed net above cash and matched passive with adequate natural closes and no deterioration in marked drawdown."
+}

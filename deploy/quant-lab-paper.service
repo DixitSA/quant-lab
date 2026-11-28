@@ -1,0 +1,17 @@
+[Unit]
+Description=Quant Lab guarded paper worker
+
+[Service]
+Type=exec
+WorkingDirectory=%h/quant-lab
+ExecStart=%h/quant-lab/.venv/bin/python -B %h/quant-lab/scripts/paper.py
+UMask=0077
+NoNewPrivileges=yes
+KillSignal=SIGINT
+TimeoutStopSec=30s
+Restart=on-failure
+RestartSec=30s
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=default.target

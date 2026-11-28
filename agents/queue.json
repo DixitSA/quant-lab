@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "concurrency": 1,
+  "items": [
+    {
+      "id": "P1-ubuntu-recovery",
+      "status": "next",
+      "role": "operations",
+      "inputs": [
+        "docs/status.md",
+        "docs/operations.md",
+        "deploy/quant-lab-paper.service",
+        "deploy/quant-lab-report.timer"
+      ],
+      "acceptance": "The native target is running. Confirm the first scheduled daily report, then demonstrate restart/restore with a simulated open position in an isolated paper ledger and document stale-feed behavior. Avoid interrupting the operational worker for fixtures."
+    },
+    {
+      "id": "P2-archive",
+      "status": "done",
+      "role": "data-engineering",
+      "evidence": "research/hypotheses/iteration-data.json",
+      "acceptance": "Freeze a longer Kraken historical archive with source checksum, trading-pair coverage, UTC gap policy and reproducible replay."
+    },
+    {
+      "id": "P2-preregister",
+      "status": "partial",
+      "role": "quantitative-research",
+      "evidence": "research/hypotheses/donchian-entry-72.json",
+      "remaining": "For a challenger that earns independent confirmation, freeze a specific prospective holdout and single-use decision rule before collection or access.",
+      "acceptance": "Before searching parameters, register hypotheses, chronological splits, baselines, trial budget, cost stress and a sealed holdout."
+    },
+    {
+      "id": "P2-breakout-attribution",
+      "status": "done",
+      "role": "quantitative-research",
+      "evidence": "research/experiments/breakout-fill-autopsy.json",
+      "inputs": ["research/hypotheses/donchian-family.md", "research/hypotheses/donchian-entry-72-amendment-1.json"],
+      "budget": "One descriptive review of existing fills, zero new strategy variants or parameter searches.",
+      "acceptance": "Reconcile gross price P&L, trading costs and the payoff of trades kept or skipped by the longer breakout rule using only already observed segments. Pair overlapping trades explicitly. Record whether an independently testable mechanism remains. Close the family if the evidence cannot motivate a fresh hypothesis. Treat the reviewed dates as exploratory for every successor."
+    },
+    {
+      "id": "P2-breakout-followups",
+      "status": "done",
+      "role": "backtesting",
+      "evidence": ["research/experiments/breakout-followup-filter.json", "research/experiments/breakout-followup-atr.json", "research/experiments/breakout-followup-time.json"],
+      "decision": "Reject all three changes. Pause new breakout tuning. The slight gross improvement for two variants did not pay transaction costs. Preserve current paper versions and reserve future data."
+    },
+    {
+      "id": "P2-spot-volatility-regime",
+      "status": "deployed_for_paper_research",
+      "role": "quantitative-research",
+      "protocol": "research/hypotheses/continuous-spot.json",
+      "operations": "docs/research-operations.md",
+      "budget": "One frozen challenger at a time. No model calls during hourly capture or scoring. Model calls only for research replenishment and independent gates.",
+      "acceptance": "State why a volatility regime should alter future returns or downside risk after costs. Specify a lagged, observable state, a matched passive exposure benchmark, turnover, a falsification rule and fresh chronological checks before requesting implementation. Record the negative case if no mechanism is justified."
+    }
+  ]
+}

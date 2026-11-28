@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "family": "Hourly Donchian BTC/USD",
+  "preregistered_on_utc": "2026-11-27",
+  "budget": "Three individually specified variants, each executed once against the unchanged 20/10 parent on its assigned disjoint interval. Engineering retries must preserve rules and dates and be recorded. No stacking, search, selection among variants or final prospective holdout use. Prior 2025 scores do not fit this trial.",
+  "pair": "BTC/USD",
+  "market": "Kraken spot",
+  "timeframe": "1h",
+  "control": "DonchianBreakout",
+  "control_sha256_lf": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+  "config_sha256_lf": "367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326",
+  "engine": {"freqtrade": "2026.10", "ccxt": "4.5.94"},
+  "source": {
+    "path": "research/hypotheses/iteration-data.json",
+    "manifest_sha256_lf": "c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5",
+    "range_bytes_transferred": 3421876,
+    "verification": "Reuse the independently frozen official Kraken XBTUSD full ZIP member identity and HTTP range validation. Parse and retain OHLCV only for the declared bounded UTC inputs."
+  },
+  "files": {
+    "XBTUSD_60.csv": {"bytes": 301031, "sha256": "1beb36743a0a357ec997df852fb2750c39ae8ffb18a58b1b45e7471bfc66a4fd"},
+    "BTC_USD-1h.feather": {"bytes": 219370, "sha256": "fed4951c9b321b64c8d34ef3aad102ba26a28e433ed8016926a57ff49cba6407"}
+  },
+  "window": {"start": 1766502000, "end_exclusive": 1782864000, "rows": 4545, "missing_hour_opens": []},
+  "gap_policy": "Use each nominal interval's longest contiguous observed segment after reserving exactly 201 preceding real contiguous warm-up bars. Earliest first decision breaks ties. Require at least three in-segment candles. Report all omitted ranges. No imputation. The frozen inputs have full coverage, so the retained and nominal bounds must match for all three intervals. Any mismatch means failed integrity, with no scoring.",
+  "warmup_rows": 201,
+  "wallet_usd": 1000,
+  "stake_usd": 100,
+  "stoploss_per_position": -0.1,
+  "fee_per_fill": 0.008,
+  "stress_each_side": 0.001,
+  "clock": "UTC candle-open timestamp. The first in-window candle is the first decision candle and the first replay fill open is one hour later. Prior-closed decisions are eligible only at the next executable candle open. No new entry on the final candle. Native exits and stops can execute during the final candle. Remaining positions force-close at that candle's opening price. Native strategy/custom exits have priority over the native per-candle stop check when both qualify at the same timestamp. Stop loss remains enabled throughout and follows the pinned engine's OHLC assumptions.",
+  "capital": "Independent $1,000 wallets with one long spot position and fixed $100 pre-fee stake. Same fee on each actual filled notional. Cash is flat. Passive buys $100 pre-fee of fractional BTC at the first executable open and liquidates at the last open.",
+  "marks": "Compute gross P&L before explicit modeled costs using the actual native quantities and fill rates. Net charges 0.8% fee at each fill. Stress retains actual orders, quantities and timestamps, reprices entry +10 bp and exit -10 bp, and applies the same fee to stressed notionals. Mark hourly closes at fee/price-adjusted liquidation value with initial wallet as initial peak. No spread/depth observations. Report turnover, exposure, fills, wins, losses, drawdown, median holding period and profit factor, with an undefined PF represented as null.",
+  "acceptance": "If less than eight naturally closed challenger trades or if the order/coverage audit is incomplete, INCONCLUSIVE. Otherwise PASS requires strictly positive challenger gross P&L above parent gross P&L, positive stressed net P&L above parent and matched passive, plus worst stressed marked drawdown no worse than parent. Positive stressed cash outperformance is required. Any failed hurdle means REJECT after the samples and clock audit pass. Keep independent decisions. Do not compare across assigned periods or choose a winner.",
+  "limits": "Three short historical validation intervals on one venue and pair. These intervals were unscored for this BTC/USD breakout family. A separate BTC quote and strategy study used some H1 candles as warm-up. The late-2025 input is warm-up only and may overlap previously seen dates. July 2026 or later prices and the final prospective holdout are excluded."
+}

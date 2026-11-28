@@ -1,0 +1,20 @@
+services:
+  paper:
+    image: freqtradeorg/freqtrade:2026.10@sha256:0cc4b6dc9b16e0516d27efae1765e925da7d6aea5c8f3c3825930ffe3098d7c7
+    entrypoint: ["python", "/paper/scripts/paper.py"]
+    command: ["--container"]
+    init: true
+    stop_grace_period: 30s
+    volumes:
+      - ./configs/paper.json:/paper/configs/paper.json:ro
+      - ./scripts/paper.py:/paper/scripts/paper.py:ro
+      - ./user_data/strategies:/paper/user_data/strategies:ro
+      - paper-state:/freqtrade/user_data
+    healthcheck:
+      test: ["CMD", "python", "/paper/scripts/paper.py", "--container", "--health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+volumes:
+  paper-state:

@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "NFI-KRAKEN-BTC-ETH-PILOT",
+  "hypothesis": "Test whether upstream NFI X8 restricted to BTC/USDT and ETH/USDT can beat passive holdings and cash after fees in an 84-day Kraken spot retrospective pilot.",
+  "trial": {
+    "dataset": "Kraken BTC/USDT and ETH/USDT spot OHLCV in ten normalized Feather files: 7eefc0d95bb67c2a28d9410cb3d2cde4f2e31535286029e0a0e4bf53e9e166fb",
+    "window": "2026-07-09T00:00:00Z through 2026-10-01T00:00:00Z exclusive; retrospective only, with 710 pre-roll intervals per timeframe and no holdout access",
+    "strategy": "NostalgiaForInfinityX8 v18.0.322, upstream commit 923dd84fb575ce45879a7ac0355282051212303b, SHA-256 cdde45d5b5a2d1c3de23922182801dfd2f51e4833822fd95b721258a9606a09c",
+    "execution": "Offline Freqtrade 2026.10, Kraken long-only spot, $10,000 USDT, 6 slots, unlimited stake, 0.99 tradable ratio, Tier 1 taker fee 0.008 per fill, no spread/slippage, cache none. Config SHA-256 6ff4640c5548a72a4b110d2cfc36d5c028c6e876f9f0d84a61eb537eed37bddb. Market AssetPairs snapshot SHA-256 28a068ed4cad27f4e787184fd21d32906443101b844b8509ce7cd00c5b38a3fe."
+  },
+  "context": "Clarifies 2026-11-27-nfi-kraken-btc-eth-pilot using the same archived trial. Compare the passive basket and the engine on identical executable timestamps. Both benchmark conventions are separately recorded in the evidence.",
+  "outcome": "The 50/50 BTC/ETH passive basket gained 41.99% at matched executable opens, or 41.82% using full-window first open to final close. The former is the primary comparison with NFI (+0.023%, one closed trade). These are two marking conventions for one run.",
+  "untested": "Win-rate generalization, stability across regimes, prospective holdout performance, signal lookahead and warm-up convergence, and net performance after executable spread, slippage and liquidity constraints.",
+  "evidence": {
+    "path": "research/experiments/nfi-feasibility.json",
+    "sha256": "2d61f99bbcc6dc87550af4784e31dbc2c407535506203bf54741306fc871c033"
+  },
+  "next_change": "Use a consistent entry and liquidation clock when comparing strategies. Report any secondary full-window benchmark separately.",
+  "acceptance": "An independently reviewed protocol registers dated universe, cost and execution stress, chronological evaluation and sealed holdout. No simulated fills on no-trade bars. Retain enough trades and regime coverage for quantified uncertainty before any funding inference."
+}

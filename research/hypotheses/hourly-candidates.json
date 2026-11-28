@@ -1,0 +1,23 @@
+{
+  "hypothesis_id": "HOURLY-CANDIDATES",
+  "trial": {
+    "dataset": "87c5b1c0587c95706ab6f72ba8dc522167d8f0ec3871ee53a11cbbfce093c627",
+    "window": "1793325600-1795737600; warmup_rows=49",
+    "strategy": "d2f54022aa2c568ed2f5e1894b42e79809e55552e206960704494e22d304f2b5",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; config=367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee_per_side=0.008; spread/slippage/liquidity unmodeled"
+  },
+  "reason": "Test two independently implemented hourly mechanisms on the exact H001 engineering snapshot. The 20/10 Donchian rule fits the common 49-bar warm-up and tests persistence. The typical-price 20/2 Bollinger and Wilder RSI14 rule tests whether short-term declines revert to the mean. This pilot freezes one setting per candidate. It has no search or holdout.",
+  "acceptance": "Use one uncached strategy-list run and independent 1,000 USD wallets with one 100 USD position, a 10% stop and 0.8% each side. Reproduce the original BtcTrend trade/result digests, audit every order against the frozen clock and positive volume, and reconcile net/marked results to cash and passive benchmarks. Candidates must demonstrate entry, exit and causal prefix behavior on fixtures. No promotion from this sample.",
+  "strategy_sha256_lf": {
+    "BtcTrend": "96ca53148ebfd30aa705561cb4818e22457fa359c17cd459d76b7a70619bedf2",
+    "DonchianBreakout": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+    "BandReversion": "3c1ec12e90776dce8730a7bbd6641d33521cee33adca5af6a57b3950c312d85e"
+  },
+  "rules": {
+    "DonchianBreakout": "Enter strictly above the highest high of the prior 20 completed bars, exit strictly below the lowest low of the prior 10. This fixed 20/10 adaptation differs from the catalog 72/24 hypothesis.",
+    "BandReversion": "Enter when close is below the 20-bar typical-price mean minus two population standard deviations and Wilder RSI(14) of close is below 30. Exit when close reaches the mean. The 20-bar band includes the closed decision candle. This version has no 24-hour time exit.",
+    "BtcTrend": "Original H001 SMA24/48 crossover reference.",
+    "shared": "All use hourly positive-volume decision bars, market orders, 49 warm-up rows, no ROI override, long only and no position adjustment. Regular signal fills are evaluated at the next hourly open."
+  },
+  "reviewed_reference": "docs/strategy-sources.md"
+}

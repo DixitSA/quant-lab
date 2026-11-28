@@ -1,0 +1,15 @@
+[Unit]
+Description=Review Quant Lab research events with Codex
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/quant-lab
+ExecStart=/usr/bin/env -i HOME=%h PATH=/usr/bin:/bin /usr/bin/python3 -B %h/quant-lab/scripts/research_review.py --codex %h/.codex/packages/standalone/current/bin/codex
+UMask=0077
+NoNewPrivileges=yes
+PrivateUsers=yes
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/quant-lab/scripts %h/quant-lab/research/hypotheses/continuous-spot.json
+BindPaths=%h/quant-lab/state/research %h/.codex
+Nice=10
+TimeoutStartSec=180s

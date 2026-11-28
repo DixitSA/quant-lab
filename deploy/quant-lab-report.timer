@@ -1,0 +1,10 @@
+[Unit]
+Description=Send the Quant Lab paper report daily at 09:00 New York time
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 America/New_York
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

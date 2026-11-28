@@ -1,0 +1,61 @@
+{
+  "name": "BtcTrend",
+  "version": 1,
+  "source": "user_data/strategies/BtcTrend.py",
+  "source_sha256_lf": "96ca53148ebfd30aa705561cb4818e22457fa359c17cd459d76b7a70619bedf2",
+  "status": "Backtested",
+  "scope": "engineering smoke only",
+  "hypothesis": "research/hypotheses/btc-trend.md",
+  "literature": [
+    "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x",
+    "https://doi.org/10.1016/j.jfineco.2011.11.003"
+  ],
+  "venue": "kraken",
+  "markets": [
+    "BTC/USD spot"
+  ],
+  "timeframes": [
+    "1h"
+  ],
+  "features": [
+    "closed-candle close",
+    "positive volume"
+  ],
+  "parameters": {
+    "fast_sma_hours": 24,
+    "slow_sma_hours": 48,
+    "startup_candles": 49,
+    "stoploss_fraction": -0.1,
+    "short_allowed": false,
+    "fee_per_side": 0.008
+  },
+  "experiments": [
+    "research/experiments/h001-initial.json"
+  ],
+  "out_of_sample": null,
+  "forward_performance": null,
+  "approval": {
+    "independent_strategy_validation": false,
+    "live": false
+  },
+  "weaknesses": [
+    "Whipsaw and double-sided fees can overwhelm hourly signals.",
+    "Single rolling BTC window, no independent holdout, no multi-regime or multi-asset evidence.",
+    "Simulated candle fills have no explicit spread, depth or slippage model; current exchange precision and limits can change.",
+    "The simulated wallet and position limits do not represent a user's risk tolerance."
+  ],
+  "history": [
+    {
+      "step": "Proposed",
+      "evidence": "research/hypotheses/btc-trend.md"
+    },
+    {
+      "step": "Implemented",
+      "evidence": "tests/test_engine.py"
+    },
+    {
+      "step": "Backtested",
+      "evidence": "research/experiments/h001-initial.json"
+    }
+  ]
+}

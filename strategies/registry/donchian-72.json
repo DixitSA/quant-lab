@@ -1,0 +1,50 @@
+{
+  "name": "Donchian72",
+  "version": 1,
+  "source": "research/tools/iteration/Donchian72.py",
+  "source_sha256_lf": "51966259c905ff75a12629486849a4b6c2d5822b4f6f5a201f4e6663353e3460",
+  "status": "Backtested",
+  "scope": "offline historical research",
+  "hypothesis": "research/hypotheses/donchian-entry-72.json",
+  "protocol_amendment": "research/hypotheses/donchian-entry-72-amendment-1.json",
+  "parent": {
+    "name": "DonchianBreakout",
+    "version": 1,
+    "registry": "strategies/registry/donchian-breakout.json",
+    "source_sha256_lf": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc"
+  },
+  "rule_change": {"entry_prior_high_bars": {"from": 20, "to": 72}},
+  "venue": "kraken",
+  "markets": ["BTC/USD spot"],
+  "timeframes": ["1h"],
+  "parameters": {
+    "entry_prior_high_bars": 72,
+    "exit_prior_low_bars": 10,
+    "startup_candles": 73,
+    "stoploss_fraction": -0.1,
+    "short_allowed": false,
+    "fee_per_side": 0.008
+  },
+  "experiments": ["research/experiments/donchian-entry-72-amendment-1.json"],
+  "trial_outcome": {
+    "original_full_calendar": "INCONCLUSIVE",
+    "amended_contiguous_segments": "REJECT",
+    "reason": "The variant lowered turnover and beat its parent in all four validation segments. Stressed aggregate P&L was negative and below matched passive."
+  },
+  "out_of_sample": null,
+  "forward_performance": null,
+  "approval": {
+    "independent_strategy_validation": false,
+    "paper": false,
+    "live": false
+  },
+  "weaknesses": [
+    "Only 6,448 of 8,760 validation hours were eligible under the contiguous-segment protocol. The prospective holdout remains sealed.",
+    "Fee and adverse-price models operate on simulated hourly candle fills. Historical spread, depth and slippage are unmeasured."
+  ],
+  "history": [
+    {"step": "Proposed", "date": "2026-11-27", "evidence": "research/hypotheses/donchian-entry-72.json"},
+    {"step": "Implemented", "date": "2026-11-27", "evidence": "tests/test_donchian_iteration.py"},
+    {"step": "Backtested", "date": "2026-11-27", "evidence": "research/experiments/donchian-entry-72-amendment-1.json"}
+  ]
+}

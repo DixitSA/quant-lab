@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "BREAKOUT-FILL-AUTOPSY",
+  "hypothesis": "Attribute the 72-hour Donchian rule's improvement to skipped 20-hour trades or changed payoffs on overlapping trades, using only the saved fills.",
+  "context": "Descriptive audit following 2026-11-27-donchian-entry-72-amendment-1. The four previously observed 2025 validation segments contained 6,448 of 8,760 calendar hours. The raw inputs were four paired archives and the already frozen hourly Kraken BTC/USD candles. Zero additional backtests, candidate choices or holdout access.",
+  "trial": {
+    "dataset": "Saved paired trade archives recorded in research/experiments/donchian-entry-72-amendment-1.json (LF SHA-256 033408af7f35db80cf062e9264d55d0520ee76390e2e0c1c565f8f238bb4ea24); causal features from frozen Kraken Feather SHA-256 6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66",
+    "window": "Only the four already seen 2025 retained validation segments in DONCHIAN-ENTRY-72-AMENDMENT-1, 6,448 hourly observations; earlier uninterrupted feature history as required",
+    "strategy": "Existing DonchianBreakout 20/10 and Donchian72 72/10 saved spot fills; no strategy executed",
+    "execution": "Descriptive one-to-one exact-entry then overlapping-interval matching within folds. Gross and fee-adjusted P&L reconstructed from stored filled orders, with 0.8% fee and separately 0.10% adverse price stress per side applied to the same fills. Closed decision-time feature counts only."
+  },
+  "outcome": "Twenty entries and exits matched. The child skipped 60 parent trades that lost $166.60 stressed (1 win, 59 losses) and delayed 28 overlapping entries, giving back $42.27. Six delayed winners became losers under stress. The best fully skipped winner earned $0.31, versus $5.26 for the best retained. Neither strategy had an entry at or above the proposed 1.8% prior ATR24 hurdle. Time, SMA200 and volume bins produced descriptive differences with small winner counts.",
+  "untested": "The effect of a decision-time filter on signal sequences and position occupancy, performance across the missing calendar hours or fresh folds, measured friction, and any independent holdout outcome.",
+  "evidence": {
+    "path": "research/experiments/breakout-fill-autopsy.json",
+    "sha256": "f7ac4a593aea6bfc30cfe54895ef40bd9daabf46c9cb4baca2dfc4bdc5d7dc31"
+  },
+  "next_change": "Set aside the 72-hour entry and the literal 1.8% prior ATR24 hurdle. Any further breakout hypothesis needs an independently justified mechanism and fresh chronological evidence before execution.",
+  "acceptance": "Retain this audit as exploratory. A successor proposal must declare a single causal rule, demonstrate meaningful candidate participation without using profit outcomes, preregister fresh chronological dates and cost assumptions, and pass an independent review before replay. Keep the final holdout sealed."
+}

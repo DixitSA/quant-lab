@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "NFI-KRAKEN-BTC-ETH-PILOT",
+  "hypothesis": "Test whether upstream NFI X8 restricted to BTC/USDT and ETH/USDT can beat passive holdings and cash after fees in an 84-day Kraken spot retrospective pilot.",
+  "trial": {
+    "dataset": "Kraken BTC/USDT and ETH/USDT spot OHLCV in ten normalized Feather files: 7eefc0d95bb67c2a28d9410cb3d2cde4f2e31535286029e0a0e4bf53e9e166fb",
+    "window": "2026-07-09T00:00:00Z through 2026-10-01T00:00:00Z exclusive; retrospective only, with 710 pre-roll intervals per timeframe and no holdout access",
+    "strategy": "NostalgiaForInfinityX8 v18.0.322, upstream commit 923dd84fb575ce45879a7ac0355282051212303b, SHA-256 cdde45d5b5a2d1c3de23922182801dfd2f51e4833822fd95b721258a9606a09c",
+    "execution": "Offline Freqtrade 2026.10, Kraken long-only spot, $10,000 USDT, 6 slots, unlimited stake, 0.99 tradable ratio, Tier 1 taker fee 0.008 per fill, no spread/slippage, cache none. Config SHA-256 6ff4640c5548a72a4b110d2cfc36d5c028c6e876f9f0d84a61eb537eed37bddb. Market AssetPairs snapshot SHA-256 28a068ed4cad27f4e787184fd21d32906443101b844b8509ce7cd00c5b38a3fe."
+  },
+  "context": "Kraken official OHLCVT five-minute archive plus all four informative timeframes, July 9 to September 30, 2026 UTC. Offline Freqtrade 2026.10, 10,000 USDT, six configured slots, 0.8% fee each side. NFI main v18.0.322 was published after this historical window and its upstream guidance prefers a broader pairlist.",
+  "outcome": "One BTC trade and no ETH trades. One winner, +2.34 USDT (+0.023%) with 1.13% five-minute marked drawdown. Passive BTC +32.06%, ETH +51.58%, 50/50 +41.82%, cash flat. All three fills matched trade-bearing candles. The restricted pilot underperformed each passive holding in this window. No lifecycle promotion.",
+  "untested": "Win-rate generalization, stability across regimes, prospective holdout performance, signal lookahead and warm-up convergence, and net performance after executable spread, slippage and liquidity constraints.",
+  "evidence": {
+    "path": "research/experiments/nfi-feasibility.json",
+    "sha256": "2d61f99bbcc6dc87550af4784e31dbc2c407535506203bf54741306fc871c033"
+  },
+  "next_change": "Size a distinct, historically eligible Kraken spot basket trial and retain the restricted BTC/ETH record. Before broader evaluation, verify signal causality, warm-up convergence and costs, then keep a prospective archive window sealed until independent approval.",
+  "acceptance": "An independently reviewed protocol registers dated universe, cost and execution stress, chronological evaluation and sealed holdout. No simulated fills on no-trade bars. Retain enough trades and regime coverage for quantified uncertainty before any funding inference."
+}

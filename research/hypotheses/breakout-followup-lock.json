@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "sha256_lf": {
+    "research/hypotheses/breakout-followup.json": "b4e0b5be8a397985842abe593fd7901c9d905910ebc51526c35b17452eea9f7f",
+    "research/hypotheses/breakout-followup-filter.json": "c214c569d9391023a40030e0e9e4c39e9e82bbdde6bd203cb45e3e576ccb1a48",
+    "research/hypotheses/breakout-followup-atr.json": "2a3be59e1ed58330196d2a362fddc06b3fa7d198f7771e27e9bb9bdc942f7e80",
+    "research/hypotheses/breakout-followup-time.json": "8832d562263552a4c2487a20343ce0ee6b5589d2fb4fc22a1d17721ffba3a4f6",
+    "research/tools/breakout_followup/Followup.py": "5d7ee184b0edf6f7cee5e374ae50fbfdcc629056426e582d36d98dea6e70061e",
+    "research/tools/breakout_followup/prepare.py": "995ac4f510c3d8d141151e523f2b90d7bfd0136cd9b60d806643cea1e1b78973",
+    "research/tools/breakout_followup/replay.py": "ebf40881840634552e4905e1a1c235d4bd1ef74b24cde326a43896e6ab007268",
+    "research/tools/iteration/prepare.py": "ce1629272943260681dd8a5ac1864b9527840e5a2aa284226f93a789f1cf0ec0",
+    "research/tools/iteration/replay.py": "558c4a98141d5d2889727aa1a7c5f033fecb0888aee4615860cd256c54c8adfe",
+    "configs/paper.json": "367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326",
+    "user_data/strategies/DonchianBreakout.py": "75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc",
+    "uv.lock": "0a8f78d3f3313883c1dcf4c331c003dd1a3cffad859634e8e81c5274ddad5f2c",
+    "research/hypotheses/iteration-data.json": "c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5"
+  },
+  "kraken_metadata": {
+    "kraken-assets.json": {
+      "path": "research/tools/iteration/kraken-assets.json.gz",
+      "source_url": "https://api.kraken.com/0/public/Assets",
+      "sha256": "0e6b3fd66e1dc055613d06e4770401ddbfc17eed7b3946512a69125ea3cf3725"
+    },
+    "kraken-pairs.json": {
+      "path": "research/tools/iteration/kraken-pairs.json.gz",
+      "source_url": "https://api.kraken.com/0/public/AssetPairs?pair=XBTUSD",
+      "sha256": "5dc381d15b5c5b808ba1845b840cc08630bba718fa765fc1a9033b0f818d032a"
+    }
+  }
+}

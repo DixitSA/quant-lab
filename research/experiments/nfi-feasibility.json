@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nfi-kraken-btc-eth-feasibility",
+  "recorded_on_utc": "2026-11-27",
+  "status": "completed_exploratory_single_run",
+  "question": "On Kraken spot, does pinned NFI X8 restricted to BTC/USDT and ETH/USDT improve fee-adjusted return and portfolio drawdown relative to buy-and-hold and cash?",
+  "strategy_result": {
+    "archive_sha256": "2f70c0bd84848cc33bc6030fc32d1b5713f167197d3adef64617e0e91fb1b1d3",
+    "exported_strategy_sha256": "cdde45d5b5a2d1c3de23922182801dfd2f51e4833822fd95b721258a9606a09c",
+    "trades_sha256": "f324004fb7d32242f57d66f88ce6befeb10db5493094380a40cdb2590ae27d1f",
+    "total_trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "return_ratio": 0.00023443598099999997,
+    "net_pnl_usdt": 2.34435981,
+    "ending_balance_usdt": 10002.34435981,
+    "closed_trade_drawdown_ratio": 0.0,
+    "marked_drawdown_ratio": 0.01131380755389746,
+    "engine_wallet_drawdown_ratio": 0.01012493377473555,
+    "exposure_ratio_5m_closes": 0.1824156746031746,
+    "turnover_usdt": 2996.313611182,
+    "order_counts": {
+      "initial_entries": 1,
+      "position_adds": 1,
+      "partial_exits": 0,
+      "final_exits": 1
+    },
+    "per_pair": {
+      "BTC/USDT": {
+        "trades": 1,
+        "wins": 1,
+        "net_pnl_usdt": 2.34435981
+      },
+      "ETH/USDT": {
+        "trades": 0,
+        "wins": 0,
+        "net_pnl_usdt": 0
+      }
+    },
+    "no_trade_interval_fills": [],
+    "forced_exits_at_final_open": 0,
+    "reconstructed_ending_equity_usdt": 10002.344359808545,
+    "passive_return_ratio_first_executable_open_to_final_open": {
+      "BTC/USDT": 0.3228610292970333,
+      "ETH/USDT": 0.5169870355780337,
+      "equal_weight_buy_and_hold": 0.4199240324375335
+    },
+    "start_utc": "2026-07-09T00:00:00+00:00",
+    "last_candle_open_utc": "2026-09-30T23:55:00+00:00",
+    "engine_pairlist": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ],
+    "configured_trade_slots": 6,
+    "simultaneous_positions_possible": 2,
+    "slot_note": "Unlimited stake sizing still uses the configured six slots. Freqtrade reports two as the cap imposed by the two-market whitelist.",
+    "trade": {
+      "pair": "BTC/USDT",
+      "open_date": "2026-09-04 12:40:00+00:00",
+      "close_date": "2026-09-19 20:25:00+00:00",
+      "exit_reason": "exit_profit_long_scalp_t_0_1_m ( 173 )",
+      "profit_ratio": 0.0015661648245795066,
+      "profit_abs": 2.34435981,
+      "orders": [
+        {
+          "amount": 0.01547633,
+          "safe_price": 79960.8,
+          "ft_order_side": "buy",
+          "order_filled_timestamp": 1788525600000,
+          "ft_is_entry": true,
+          "ft_order_tag": "173 ",
+          "cost": 1247.399725686912
+        },
+        {
+          "amount": 0.00310557,
+          "safe_price": 79695.4,
+          "ft_order_side": "buy",
+          "order_filled_timestamp": 1788560100000,
+          "ft_is_entry": true,
+          "ft_order_tag": "grind_1_entry",
+          "cost": 249.479640525024
+        },
+        {
+          "amount": 0.0185819,
+          "safe_price": 81332.6,
+          "ft_order_side": "sell",
+          "order_filled_timestamp": 1789849500000,
+          "ft_is_entry": false,
+          "ft_order_tag": "exit_profit_long_scalp_t_0_1_m ( 173 )",
+          "cost": 1523.4047538595198
+        }
+      ]
+    },
+    "marked_drawdown_method": "Reconstruct cash and inventory using all fee-adjusted orders. Mark 5m close liquidation equity inclusive of a theoretical exit fee. The separate engine wallet statistic uses its own mark convention.",
+    "does_not_establish": "One completed position cannot estimate win probability or establish profitability. The strategy revision postdates the sample, with no independent holdout, cost stress, signal lookahead or warm-up convergence validation, or repeat execution. Five-minute OHLCV bounds cannot establish that resting limit orders would fill at the simulated size and prices."
+  },
+  "upstream": {
+    "repository": "https://github.com/iterativv/NostalgiaForInfinity",
+    "revision": "923dd84fb575ce45879a7ac0355282051212303b",
+    "revision_time_utc": "2026-11-26T19:12:23Z",
+    "revision_branch": "main",
+    "class": "NostalgiaForInfinityX8",
+    "version": "v18.0.322",
+    "latest_release_tag_at_check": "v18.0.116",
+    "files": {
+      "README.md": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/README.md",
+        "sha256": "d81c3f3169edced9d20cb79c108c05497c7a34acffb4f8101977f6f4684ae132"
+      },
+      "NostalgiaForInfinityX8.py": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/NostalgiaForInfinityX8.py",
+        "sha256": "cdde45d5b5a2d1c3de23922182801dfd2f51e4833822fd95b721258a9606a09c"
+      },
+      "LICENSE": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      "configs/recommended_config.json": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/configs/recommended_config.json",
+        "sha256": "51ca60ea1a402e0cb4f662bf25ec85b060eb2810320ff5affcae51c9c8025f2a"
+      },
+      "configs/exampleconfig.json": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/configs/exampleconfig.json",
+        "sha256": "707a8eeca4395f7b69b9ea0993f4eb6c031839f26ea22a4254db28c01f179da0"
+      },
+      "configs/blacklist-kraken.json": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/configs/blacklist-kraken.json",
+        "sha256": "9fd175f5670e1c3e2b040ef1432e3d2aec200348dd70405c5ab3aa3aeb03bce7"
+      },
+      "configs/pairlist-backtest-static-kraken-spot-usdt.json": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/configs/pairlist-backtest-static-kraken-spot-usdt.json",
+        "sha256": "97c82dad82dc8eed740eadd546c1cbfc1963b15bad7544ea9cef092330b68790"
+      },
+      "configs/trading_mode-spot.json": {
+        "url": "https://github.com/iterativv/NostalgiaForInfinity/blob/923dd84fb575ce45879a7ac0355282051212303b/configs/trading_mode-spot.json",
+        "sha256": "d690089865d32b634f7840611ad2009db72f5582697c4365b1fd5ff7ebf93bd4"
+      }
+    },
+    "trade_timeframe": "5m",
+    "pair_informative_timeframes": [
+      "15m",
+      "1h",
+      "4h",
+      "1d"
+    ],
+    "shared_informatives": {
+      "BTC/USDT": [
+        "5m",
+        "4h"
+      ]
+    },
+    "startup_candles_default": 800,
+    "startup_candles_kraken": 710,
+    "recommended_trade_slots": [
+      6,
+      12
+    ],
+    "recommended_pair_count": [
+      40,
+      80
+    ],
+    "required_exit_settings": {
+      "use_exit_signal": true,
+      "exit_profit_only": false,
+      "ignore_roi_if_entry_signal": true
+    },
+    "pair_scope": "The README preference concerns quote currency. BTC and ETH as bases with USDT as quote fit it. Neither market matched an upstream Kraken blacklist pattern using full regex matching. Both bases appear in the grind and top-coins mode lists. A two-market trial changes diversification, slot competition and sizing relative to upstream recommendations.",
+    "kraken_example": "The file named pairlist-backtest-static-kraken-spot-usdt.json contains 116 USD-quoted markets, including BTC/USD and ETH/USD. Use an explicit two-market USDT whitelist for the focused trial.",
+    "capital_behavior": "The source enables position adjustment and mode-specific initial stake multipliers. Its default grind mode permits one simultaneous grind position, and scalp entries require a free slot. The upstream example uses a 10,000 USDT wallet, six open trades, unlimited stake and 99% tradable balance. The class-wide stoploss is -99%, alongside strategy-specific exit and de-risk rules."
+  },
+  "market_metadata": {
+    "url": "https://api.kraken.com/0/public/AssetPairs?pair=XBTUSDT,ETHUSDT",
+    "file": "data/nfi/kraken-assetpairs.json",
+    "sha256": "28a068ed4cad27f4e787184fd21d32906443101b844b8509ce7cd00c5b38a3fe",
+    "interpretation": "Public metadata returned both markets online with execution_venue international. Kraken calls BTC XBT in the REST payload. Fee arrays were empty and regional or account eligibility was not checked.",
+    "frozen_http_responses": [
+      {
+        "path": "data/nfi/kraken-assetpairs.json",
+        "url": "https://api.kraken.com/0/public/AssetPairs?pair=XBTUSDT,ETHUSDT",
+        "sha256": "28a068ed4cad27f4e787184fd21d32906443101b844b8509ce7cd00c5b38a3fe"
+      },
+      {
+        "path": "data/nfi/runner/kraken-assets.json",
+        "url": "https://api.kraken.com/0/public/Assets?asset=XBT,ETH,USDT",
+        "sha256": "4af9f30dca2d31cde21a024bd2cb734c71edef0ad4647a57f11bbef82994b110"
+      }
+    ]
+  },
+  "rest_probe": {
+    "source_documentation": "https://docs.kraken.com/api-reference/market-data/get-ohlc-data",
+    "local_directory": "data/nfi",
+    "files": {
+      "kraken-ETHUSDT-1440.json": {
+        "sha256": "431bd350aadfe7d0aba53f534685bab1cfecab2ddb30bf6d84924e841472292a",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSDT&interval=1440",
+        "closed_rows": 720,
+        "first_open_utc": "2024-12-07T00:00:00+00:00",
+        "last_closed_open_utc": "2026-11-26T00:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T00:00:00+00:00"
+      },
+      "kraken-ETHUSDT-15.json": {
+        "sha256": "d90abdd89f8833d803566d2f2ada4bbe40e223bfb6d48f79504ac533c247b983",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSDT&interval=15",
+        "closed_rows": 720,
+        "first_open_utc": "2026-11-19T19:30:00+00:00",
+        "last_closed_open_utc": "2026-11-27T07:15:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:30:00+00:00"
+      },
+      "kraken-ETHUSDT-240.json": {
+        "sha256": "2591752488202fb31b192c7a4fec4edc9b9ac01a51a86abbf281ae05e938bc5c",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSDT&interval=240",
+        "closed_rows": 720,
+        "first_open_utc": "2026-07-30T04:00:00+00:00",
+        "last_closed_open_utc": "2026-11-27T00:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T04:00:00+00:00"
+      },
+      "kraken-ETHUSDT-5.json": {
+        "sha256": "1a41f3f307dd0bb0f625de957ad40ea4f7c7a07795dbb62e6fd527ddf66b98d5",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSDT&interval=5",
+        "closed_rows": 720,
+        "first_open_utc": "2026-11-24T19:35:00+00:00",
+        "last_closed_open_utc": "2026-11-27T07:30:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:35:00+00:00"
+      },
+      "kraken-ETHUSDT-60.json": {
+        "sha256": "b137b90f07607069872fb92e9f610711bc23b0ef014cce5bf08ce5b05601232e",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSDT&interval=60",
+        "closed_rows": 720,
+        "first_open_utc": "2026-10-28T07:00:00+00:00",
+        "last_closed_open_utc": "2026-11-27T06:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:00:00+00:00"
+      },
+      "kraken-XBTUSDT-1440.json": {
+        "sha256": "aab75eda26eded9d4d2ae77ffa691a3b35f91be8f96f8467125eb3fc769eed50",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSDT&interval=1440",
+        "closed_rows": 720,
+        "first_open_utc": "2024-12-07T00:00:00+00:00",
+        "last_closed_open_utc": "2026-11-26T00:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T00:00:00+00:00"
+      },
+      "kraken-XBTUSDT-15.json": {
+        "sha256": "71019d9de950cc434662c0b6f8145eea3c8c8f16c74a1a6727aab8c2e82f08fc",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSDT&interval=15",
+        "closed_rows": 720,
+        "first_open_utc": "2026-11-19T19:30:00+00:00",
+        "last_closed_open_utc": "2026-11-27T07:15:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:30:00+00:00"
+      },
+      "kraken-XBTUSDT-240.json": {
+        "sha256": "8e8b67a85f90c72cd9b8e3c1e515953638ec028fbe298ede86d56857c2108561",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSDT&interval=240",
+        "closed_rows": 720,
+        "first_open_utc": "2026-07-30T04:00:00+00:00",
+        "last_closed_open_utc": "2026-11-27T00:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T04:00:00+00:00"
+      },
+      "kraken-XBTUSDT-5.json": {
+        "sha256": "460e1b13872c9c8dc867c4237c4b8d855bfc60962ce5cf4b242bfdf13c94f55b",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSDT&interval=5",
+        "closed_rows": 720,
+        "first_open_utc": "2026-11-24T19:35:00+00:00",
+        "last_closed_open_utc": "2026-11-27T07:30:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:35:00+00:00"
+      },
+      "kraken-XBTUSDT-60.json": {
+        "sha256": "6b24d3cc24d326a4a96caa0995f9491446902055840b06779ede78d7e4ac05b9",
+        "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSDT&interval=60",
+        "closed_rows": 720,
+        "first_open_utc": "2026-10-28T07:00:00+00:00",
+        "last_closed_open_utc": "2026-11-27T06:00:00+00:00",
+        "excluded_forming_open_utc": "2026-11-27T07:00:00+00:00"
+      }
+    },
+    "limitation": "The two 5m responses had 720 contiguous closed bars each after discarding the forming bar. At most 10 base bars remain after Kraken startup, before allowing for next-candle execution."
+  },
+  "historical_archive": {
+    "documentation": "https://support.kraken.com/articles/360047124832",
+    "part_url_template": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part{00..04}",
+    "part_sizes_bytes": [
+      2097152000,
+      2097152000,
+      2097152000,
+      2097152000,
+      1157945626
+    ],
+    "published_parts_checksum_url": "https://assets.kraken.com/marketing/institutions/OHLCVT_Full_PARTS_SHA256SUMS.txt",
+    "published_full_archive_sha256_unverified": "bc273e9027470b07d790a7fa4df9bb43f0dfc527c20c6ecae48402e123e7b1c7",
+    "selection": "Fetched the ZIP central directory and ten member byte ranges using HTTP 206. Python zipfile checked CRC on all ten members and the manifest. Full archive and full-part hashes were published by Kraken but not independently verified by these range pulls.",
+    "bytes_transferred": 37880352,
+    "local_directory": "data/nfi/archive",
+    "manifest_sha256": "2e3eef939692f2520847674dc2e69b00796f1c230429509cb8c12649458853bd",
+    "manifest": {
+      "product": "ohlcvt",
+      "schema_version": 1,
+      "release": "r1",
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "trades"
+      ],
+      "has_header": false,
+      "coverage": {
+        "start": "2013-09-11",
+        "end": "2026-09-30"
+      },
+      "pairs": 1760,
+      "files": 12350,
+      "rows": 598910464,
+      "generated": "2026-10-01"
+    },
+    "measurements": {
+      "ETHUSDT_1440.csv": {
+        "sha256": "310e4f06c5dad7c5339167db0e0e0a08f1ff93a8c89440062c93a76e8df4d280",
+        "rows": 2478,
+        "size_bytes": 160743,
+        "first_open_utc": "2019-12-19T00:00:00+00:00",
+        "last_open_utc": "2026-09-30T00:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 84,
+        "evaluation_empty_intervals": 0
+      },
+      "ETHUSDT_15.csv": {
+        "sha256": "6b30b0114a659128c1a6000eb4216eb72e5e98a9594a9fc26f5ffbd512a5c882",
+        "rows": 221392,
+        "size_bytes": 13197307,
+        "first_open_utc": "2019-12-19T16:45:00+00:00",
+        "last_open_utc": "2026-09-30T23:45:00+00:00",
+        "warmup_observed_rows": 707,
+        "evaluation_observed_rows": 8058,
+        "evaluation_empty_intervals": 6
+      },
+      "ETHUSDT_240.csv": {
+        "sha256": "d224e513e5aa1bf093610b1af1418de8ab5423112f35b89a4c9aab166a576f97",
+        "rows": 14838,
+        "size_bytes": 941072,
+        "first_open_utc": "2019-12-19T16:00:00+00:00",
+        "last_open_utc": "2026-09-30T20:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 504,
+        "evaluation_empty_intervals": 0
+      },
+      "ETHUSDT_5.csv": {
+        "sha256": "8a8f7f9151b6e6ab4a1a3a3c8c6d736a7222195a4c872e4ef10b341ac5d77a1f",
+        "rows": 571491,
+        "size_bytes": 33068237,
+        "first_open_utc": "2019-12-19T16:45:00+00:00",
+        "last_open_utc": "2026-09-30T23:55:00+00:00",
+        "warmup_observed_rows": 673,
+        "evaluation_observed_rows": 22978,
+        "evaluation_empty_intervals": 1214
+      },
+      "ETHUSDT_60.csv": {
+        "sha256": "f67db21624e7260d8467f6f66584f249072857a8685a638da9865554295e79b0",
+        "rows": 58500,
+        "size_bytes": 3609702,
+        "first_open_utc": "2019-12-19T16:00:00+00:00",
+        "last_open_utc": "2026-09-30T23:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 2016,
+        "evaluation_empty_intervals": 0
+      },
+      "XBTUSDT_1440.csv": {
+        "sha256": "f29fe9c20bc97817042c9fd95734ef7c12c3f91843f2204446bc7324667022dd",
+        "rows": 2478,
+        "size_bytes": 164251,
+        "first_open_utc": "2019-12-19T00:00:00+00:00",
+        "last_open_utc": "2026-09-30T00:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 84,
+        "evaluation_empty_intervals": 0
+      },
+      "XBTUSDT_15.csv": {
+        "sha256": "7165eabaa3141f900c98989fff7af34d49dc53630491b91e638c1ad00931622a",
+        "rows": 227704,
+        "size_bytes": 14101866,
+        "first_open_utc": "2019-12-19T18:00:00+00:00",
+        "last_open_utc": "2026-09-30T23:45:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 8064,
+        "evaluation_empty_intervals": 0
+      },
+      "XBTUSDT_240.csv": {
+        "sha256": "a8d67b4d6ca401bac37ca9ccd9a5220ab89effb89b6d61db3b20607ba1158e41",
+        "rows": 14849,
+        "size_bytes": 964789,
+        "first_open_utc": "2019-12-19T16:00:00+00:00",
+        "last_open_utc": "2026-09-30T20:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 504,
+        "evaluation_empty_intervals": 0
+      },
+      "XBTUSDT_5.csv": {
+        "sha256": "1d27878ef33ed177601c504417f1e516996a257dd02eabaefeaaffb56f97f177",
+        "rows": 640061,
+        "size_bytes": 38604870,
+        "first_open_utc": "2019-12-19T18:05:00+00:00",
+        "last_open_utc": "2026-09-30T23:55:00+00:00",
+        "warmup_observed_rows": 708,
+        "evaluation_observed_rows": 23882,
+        "evaluation_empty_intervals": 310
+      },
+      "XBTUSDT_60.csv": {
+        "sha256": "9046e0b8142dd7dced9fb5d847d3f02eb2badc7c43ef4f9f39fc083fe3a44e13",
+        "rows": 58889,
+        "size_bytes": 3748451,
+        "first_open_utc": "2019-12-19T18:00:00+00:00",
+        "last_open_utc": "2026-09-30T23:00:00+00:00",
+        "warmup_observed_rows": 710,
+        "evaluation_observed_rows": 2016,
+        "evaluation_empty_intervals": 0
+      }
+    },
+    "validation": "All ten files passed increasing aligned UTC timestamps, no duplicates, finite coherent OHLC, positive volume, and positive trade-count checks. Evaluation and warm-up counts refer to observed trade-bearing intervals. Missing archived intervals are no-trade periods per Kraken archive documentation. Freqtrade fills these with prior close and zero volume when filling is enabled. Use this for indicators and portfolio marks. Audit every simulated order fill, including adds/partial exits, against archived trade-bearing intervals and fail the run if a fill uses zero-volume gaps."
+  },
+  "retrospective_benchmarks": {
+    "start_utc": "2026-07-09T00:00:00+00:00",
+    "end_utc_exclusive": "2026-10-01T00:00:00+00:00",
+    "starting_balance_usdt": 10000,
+    "fee_rate_per_side": 0.008,
+    "fee_source": "https://www.kraken.com/pro/fees",
+    "quote_fee_rules": "https://support.kraken.com/articles/360039299431",
+    "tier_effective_date_source": "https://support.kraken.com/articles/cross-platform-fee-tier-changes",
+    "method": "Cost-adjusted static snapshot assumptions using Kraken Pro Tier 1 spot fees. Open passive positions at first 5m open and liquidate at final 5m close. Use fractional units calculated as allocated cash divided by entry price and (1 + fee). Exit proceeds are multiplied by (1 - fee). Buy-and-hold 50/50 uses equal initial allocations without rebalancing. Mark total liquidation equity every 5m close, carrying forward the last traded close in no-trade bars. Track peak from initial cash. No spread, impact, slippage or interest were modeled.",
+    "scope": "Window begins on the July 9, 2026 Kraken fee-tier change date and ends at the latest complete archive boundary. The NFI revision is newer than the benchmark interval. This is a retrospective development window only.",
+    "prices": {
+      "ETHUSDT": {
+        "entry_open": 1743.9,
+        "exit_close": 2686.0
+      },
+      "XBTUSDT": {
+        "entry_open": 62298.9,
+        "exit_close": 83598.9
+      }
+    },
+    "results": {
+      "cash": {
+        "end_balance_usdt": 10000,
+        "net_return_ratio": 0.0,
+        "max_marked_drawdown_ratio": 0.0
+      },
+      "btc_hold": {
+        "end_balance_usdt": 13206.00096203,
+        "net_return_ratio": 0.3206000962,
+        "max_marked_drawdown_ratio": 0.0856029517
+      },
+      "eth_hold": {
+        "end_balance_usdt": 15157.77899745,
+        "net_return_ratio": 0.5157778997,
+        "max_marked_drawdown_ratio": 0.1052667496
+      },
+      "equal_weight_buy_and_hold": {
+        "end_balance_usdt": 14181.88997974,
+        "net_return_ratio": 0.418188998,
+        "max_marked_drawdown_ratio": 0.0827250162
+      }
+    }
+  },
+  "static_review": {
+    "method": "Parsed source as data with Python AST. Audited imports, import-time statements, configuration mutation, filesystem and RPC calls and the referenced installed Freqtrade paths. Source inspection and boundary probing did not import the candidate. The approved offline backtest ran separately.",
+    "source_lines": 67359,
+    "function_definitions": 185,
+    "call_expressions": 4305,
+    "finding": "No direct shell, subprocess, network or dynamic eval/exec imports or calls found by the inventory. Imports are Python standard library, NumPy, pandas, TA-Lib, RapidJSON and Freqtrade. Top-level work initializes logging and warning filters, and class bodies create constant sets. Config parameters can use setattr. Cache reads and writes target user_data_dir and hold-file path checks can resolve beside the strategy. The optional hold callbacks gate on live/dry_run. NFI calls DataProvider.send_msg, which returns immediately in BACKTEST. This surface inventory does not establish strategy correctness or sandbox safety.",
+    "host": "An unprivileged local WSL Ubuntu Bubblewrap runner passed an independent boundary review and capability/namespace/fixture probe. The pinned strategy was imported and executed only inside the approved offline pilot runner."
+  },
+  "next_execution": {
+    "engine": "Freqtrade 2026.10 + CCXT 4.5.94",
+    "uv_lock_sha256": "0a8f78d3f3313883c1dcf4c331c003dd1a3cffad859634e8e81c5274ddad5f2c",
+    "linux_image": "freqtradeorg/freqtrade:2026.10@sha256:0cc4b6dc9b16e0516d27efae1765e925da7d6aea5c8f3c3825930ffe3098d7c7",
+    "isolation": "Use the same approved offline execution boundary. Complete independent signal lookahead and warm-up convergence checks before broader evaluation. Keep the isolated artifacts outside the guarded paper runtime.",
+    "config": {
+      "trading_mode": "spot",
+      "dry_run": true,
+      "stake_currency": "USDT",
+      "stake_amount": "unlimited",
+      "tradable_balance_ratio": 0.99,
+      "dry_run_wallet": 10000,
+      "max_open_trades": 6,
+      "pair_whitelist": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "pairlist_method": "StaticPairList",
+      "fee_per_side": 0.008
+    },
+    "development_replay": "Use the July 9 through September 30 archive window with 710 prior aligned intervals on each timeframe and bar timestamps in UTC. Verify the warm-up counts and indicator convergence. Account for zero-volume fills, compare uncached reruns with fresh strategy state, and inspect Freqtrade lookahead and recursive-analysis output. Freeze the strategy/config, market metadata, data and engine digests, and record timerange and clock behavior.",
+    "verification": "Retain closed trade count, fee-adjusted wins/losses/draws and per-pair results, net portfolio return, position-add count, turnover, exposure, marked equity drawdown and engine closed-trade drawdown. Compare cash and passive strategies on identical timestamps and quote currency. Report exposure-matched passive sensitivity and conservative spread/slippage and liquidity assumptions. Do not infer profitability from the win rate, a small sample or the retrospective period.",
+    "prospective_holdout": {
+      "start_utc": "2027-01-01T00:00:00+00:00",
+      "end_utc_exclusive": "2027-04-01T00:00:00+00:00",
+      "status": "proposed_not_opened",
+      "conditions": "Freeze rules before the first holdout candle. Obtain contiguous Q4 2026 warm-up data and Q1 2027 holdout data from official Kraken archives or verified public capture. Keep holdout prices, trades and reports sealed through model selection. Evaluate it once without choosing pairs or settings after inspection."
+    },
+    "portfolio_representative_follow_up": "A separate experiment can use 40 to 80 eligible dated Kraken spot pairs with a common quote and six slots. Require historical listing and liquidity filters, verify the archive coverage and freeze the pair universe using only information available before each window. Report its own comparable passive basket and keep the BTC/ETH comparison."
+  },
+  "local_ignored_support": {
+    "data/nfi/read_archive.py": "ae119a9d8bdef86c21a1f3c93a3daeb7874f8ab6a65de0b8ea27f2a56728976e",
+    "data/nfi/audit.py": "7fc2927cd5d0be2abb0819d852d886f296079645e72a3e2bd4308e20d7d3e16b",
+    "data/nfi/audit.json": "c3591b86559bef0c726ced75684c4052221e43774edb3b2569e0697471aff108",
+    "data/nfi/measure.py": "70c6658bdfafb97498fc8a5674b92ad42d43bcdfe7767789f39b1f336ce612d6"
+  },
+  "preregistration": {
+    "path": "research/hypotheses/nfi-kraken-btc-eth-pilot.json",
+    "sha256": "e58ed7df653c9b65342b127ac83946ab2a67f0dfcdad0468a3e44009ee79154d",
+    "recall": "2026-11-27-h001-smoke",
+    "check_trial": "All four fields differ from the H001 smoke trial."
+  },
+  "normalized_inputs": {
+    "manifest_sha256": "7eefc0d95bb67c2a28d9410cb3d2cde4f2e31535286029e0a0e4bf53e9e166fb",
+    "feather_sha256": {
+      "BTC_USDT-15m.feather": "67d5ce6b8be629840ec971ce46eacdb9555c5e87ab8b617e43126421084be056",
+      "BTC_USDT-1d.feather": "6f9a98df8b064288053a3023069de66b68adf866d485910af581e7fac8c11b1b",
+      "BTC_USDT-1h.feather": "a4de981804e111483673f54ef54a9a0f53a7191170da62077c27e2cf44a09069",
+      "BTC_USDT-4h.feather": "968aff3f9746984bae899b80c16ae7af2d3c11755be3e1a7295539c7166a7e9c",
+      "BTC_USDT-5m.feather": "ff31cfdeff71d52e4cf9f839060487c7987f7ebf733512b5f420d72dbd3b984a",
+      "ETH_USDT-15m.feather": "248f28aec8b88e50eb936c00a395b271618d9a4e22585bd88218ad36c81da4ed",
+      "ETH_USDT-1d.feather": "8a0d47699085f59f9cd081f86a0c33a87f00959ace76a754352474b1aadabd0f",
+      "ETH_USDT-1h.feather": "622806d7faa367fdcd05b6c3c0aafa0e152c775c68e494fddf830ccc8124aedf",
+      "ETH_USDT-4h.feather": "8ce5ce9d9892767a8a1c058b989af8a9d448f565999f3dc0869a9608a16da345",
+      "ETH_USDT-5m.feather": "7dedf9ff6940c117a2a62120b8130d572660027ec50b4cddc34aa9350ece2c91"
+    },
+    "prepare_script": "research/tools/nfi/prepare_data.py",
+    "prepare_script_sha256": "7a23675b2a592ae2ce88a06367d833aa47a81cfd1ed3f3ed5d816ded0ea1e8d1",
+    "config_sha256": "6ff4640c5548a72a4b110d2cfc36d5c028c6e876f9f0d84a61eb537eed37bddb",
+    "notes": "For independent replay, extract the named Kraken ZIP members with Python zipfile. Confirm SHA-256 against historical_archive.measurements. Run prepare_data.py with the repository-pinned Python environment to generate checked inputs. Preserve no-trade gaps in Feather.",
+    "engine_loaded_warmup": {
+      "requested_intervals_per_pair_timeframe": 710,
+      "verified_intervals_in_every_series": 710,
+      "filled_no_trade_bars": {
+        "BTC/USDT 5m": 2,
+        "ETH/USDT 5m": 37,
+        "ETH/USDT 15m": 3
+      },
+      "earliest_daily_startup_open_utc": "2024-07-29T00:00:00+00:00",
+      "verification": "Pinned local Freqtrade Feather data handler loaded the exact ten series using the preregistered timerange and retained the expected aligned warmup boundary across timeframes."
+    }
+  },
+  "replay_recipe": "research/tools/nfi/README.md",
+  "pilot_execution": {
+    "command": [
+      "bash",
+      "research/tools/nfi/run.sh",
+      "data/nfi/config.json",
+      "data/nfi/candles",
+      "data/nfi/upstream/NostalgiaForInfinityX8.py",
+      "data/nfi/kraken-assetpairs.json",
+      "data/nfi/runner/output",
+      "20260709-20261001"
+    ],
+    "python": "3.12.10",
+    "freqtrade": "2026.10",
+    "ccxt": "4.5.94",
+    "independent_boundary_review": "Astra approved the exact one-run offline sandbox invocation and inputs before execution.",
+    "isolation": "Unprivileged WSL Bubblewrap with user, PID and network namespaces, disabled nested user namespaces, all caps dropped, process resource limits and seccomp socket policy. No credential or normal host user path mounts. Two frozen public metadata responses intercepted by the adapter with no external network.",
+    "run_number": 1,
+    "results": {
+      "data/nfi/runner/output/backtest-result-2026-11-27_07-51-48.zip": "2f70c0bd84848cc33bc6030fc32d1b5713f167197d3adef64617e0e91fb1b1d3",
+      "data/nfi/runner/output/freqtrade.log": "e6024f9be8aba57861546fe6323e5792fec8da8fd18bf39893dd6ece1e3f43b6",
+      "data/nfi/runner/output/console.log": "c6f26b5f0fca77fedf10be15fb43d4f2add1ad0723cb4df65cd087d74564f699",
+      "data/nfi/runner/output/evaluation.json": "d08f7abcab95c2b47424548a483f220e1a21697ddd38e4bc5b4d58136ed05327",
+      "data/nfi/runner/output/backtest-result-2026-11-27_07-51-48.meta.json": "dfa2d74bcb39ce053a831a0a383ea72bd45067216a10ff045d62e9ae6ddce0bc",
+      "data/nfi/runner/probe-2/console.log": "859b087c45bc6480cf3baece2836de29fb0251a7c3df967f324f146707465483"
+    },
+    "tools": {
+      "research/tools/nfi/run.sh": "66d69fe0e14e827ddbf08fe62252b9c33124bb250d34a90f3001e2af588b9e08",
+      "research/tools/nfi/offline.py": "4d06625aa6becfa1be0770b349c455a030c6718b0c3045f68e3adecf37b78e9b",
+      "research/tools/nfi/prepare_data.py": "7a23675b2a592ae2ce88a06367d833aa47a81cfd1ed3f3ed5d816ded0ea1e8d1",
+      "research/tools/nfi/evaluate.py": "3ad77bffc2eb3864b308e438bffe9336199fddac82063d16e3e5bb6725379742"
+    },
+    "validation": "Engine and independent evaluator agreed on one closed BTC trade and the ending balance within 0.000001 USDT. All three order fill timestamps, including the position add, matched observed trade-bearing archive candles. No force exit or partial exit. Engine used 710 warm-up bars and reported the registered pairlist and date range. Only one pilot execution."
+  },
+  "publication": {
+    "original_record_sha256_lf": "bb458ec8cfd51d7cd2cec4b5ff46851edb48d6d69f31498479466fa976fff593",
+    "omitted": [
+      "Verbatim Kraken HTTP response bodies in market_metadata.frozen_http_responses[].body_utf8",
+      "Extracted Kraken market settings and fee schedules in market_metadata.markets"
+    ],
+    "notes": "The experiment results and frozen input checksums are preserved. The lesson evidence hashes point to this public record."
+  }
+}

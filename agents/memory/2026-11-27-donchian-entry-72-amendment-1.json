@@ -1,0 +1,19 @@
+{
+  "hypothesis_id": "DONCHIAN-ENTRY-72-AMENDMENT-1",
+  "hypothesis": "Changing the 20/10 entry lookback from 20 to 72 hours can reduce fee-heavy turnover and improve BTC/USD hourly spot performance.",
+  "context": "20 absent source hours invalidated the original calendar protocol. A pre-outcome amendment froze the longest complete segment in each 2025 quarter (6,448/8,760 hours), each with 73 prior real warm-up candles and an independent $1,000 wallet with $100 stake. 2024 is diagnostic only. No 2026 or holdout candles.",
+  "trial": {
+    "dataset": "Kraken XBTUSD official 60-minute OHLCVT archive; manifest SHA-256 LF c30b25259be094a912522668eee0f576cc4e8c336c7e454d0faa43032b1702d5; Feather SHA-256 6932462155306b1c41fbb385c4d4f13e27a0695a6d6d57fe03be8b03664f3c66",
+    "window": "2024 UTC diagnostic; 2025 UTC Q1, Q2, Q3, Q4 validation. Within each nominal fold, select the longest contiguous complete segment after reserving 73 earlier real consecutive warm-up bars. Earliest start breaks ties. All 2026 and prospective holdout excluded.",
+    "strategy": "DonchianBreakout 75ff755428afc9fb8c50923442e5c4bfc509a9182786de8ff11bbb2a413d8cdc; Donchian72 51966259c905ff75a12629486849a4b6c2d5822b4f6f5a201f4e6663353e3460",
+    "execution": "Freqtrade 2026.10; CCXT 4.5.94; configs/paper.json normalized SHA-256 367fc5cf52f475b475c504834434bfb644f484a5ab3116d9f1c5736a5655c326; fee 0.008 per fill and fixed-order adverse price stress 0.001 per side"
+  },
+  "outcome": "Rejected. At 0.8% per-fill fee plus 10 bp adverse-price stress, 72/10 lost $87.69 versus 20/10 loss of $212.02, passive loss of $5.19, and flat cash. The child won 4/4 pairs, closed 47 natural trades plus one forced exit, reduced turnover 55.5%, and lowered worst marked drawdown from 7.22% to 2.77%. It missed stressed profitability and passive outperformance.",
+  "untested": "Whole-calendar-quarter performance, measured execution friction, other venues and pairs, or any prospective holdout. The selected segments had 73.6% of the full nominal 2025 hours.",
+  "evidence": {
+    "path": "research/experiments/donchian-entry-72-amendment-1.json",
+    "sha256": "033408af7f35db80cf062e9264d55d0520ee76390e2e0c1c565f8f238bb4ea24"
+  },
+  "next_change": "On a fresh frozen chronological validation archive, test one cost-aware entry filter on the original 20/10 rule. Suppress entries when prior 24-hour average true range as a percentage of prior close is below the preregistered round-trip cost hurdle. The proposed filter should reduce fee-heavy low-volatility trades without losing net return.",
+  "acceptance": "Preregister the single cost hurdle, date splits and common liquidation rules before outcomes. Require strictly lower turnover, positive aggregate stressed P&L above the unchanged 20/10 rule and matched passive, and no deterioration in worst-fold marked drawdown. Preserve this archive as historical evidence and leave the prospective holdout sealed."
+}
