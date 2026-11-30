@@ -14,6 +14,10 @@ The public README includes the architecture diagram, a reviewer walkthrough, the
 
 ## Publishing later
 
+On November 30, the reviewed commit was packaged with `git archive` in `../quant-lab-release/quant-lab-c1f1cca.zip`. The adjacent `SHA256SUMS` records `1c4f0b27eec8598a0bf9d025df99869e325a26d6d2611b66dfaae69eca51b9ae`. Independent verification matched all 103 files byte for byte against the public commit and found no additional files. Gitleaks and actionlint passed again.
+
+The extracted ZIP installed 82 locked packages with CPython 3.12.10 on Windows, passed all 48 tests and verified all nine research lessons without a Git checkout.
+
 When the owner authorizes publication, first check the candidate's HEAD, Git status, branch history and remote. Push only the public checkout's `main` to the private repository and inspect the hosted CI result. Changing repository visibility and announcing a release are separate owner decisions. The paper services run independently of this checkout.
 
 ## Résumé wording
