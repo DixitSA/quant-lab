@@ -298,10 +298,13 @@ def main(argv=None):
               'No edge in this rule-space. Correct outcome: do not trade.')
 
     if args.write_lessons and result['confirmed']:
+        # The repo is public: a confirmed edge is the asset. Write it ONLY to the
+        # gitignored private vault under state/, never to git-tracked paths.
+        vault = args.out.parent / 'vault'
         now = datetime.now(UTC)
         for rec in result['confirmed']:
-            exp, mem = write_lesson(ROOT, rec, span, now)
-            print(f'  recorded lesson {mem} -> {exp}')
+            exp, mem = write_lesson(vault, rec, span, now)
+            print(f'  recorded PRIVATE edge -> state/vault/{mem} (not tracked by git)')
 
 
 if __name__ == '__main__':

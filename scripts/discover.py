@@ -197,11 +197,14 @@ def main(argv=None):
         print('No edge: confirmations do not beat random chance. Correct outcome: do not trade.')
 
     if args.write_lessons and edge:
+        # Public repo: confirmed edges are the asset. Write ONLY to the gitignored
+        # private vault under state/, never to git-tracked paths.
+        vault = args.out.parent / 'vault'
         now = datetime.now(UTC)
         for fam, r in results.items():
             for rec in r['confirmed']:
-                exp, mem = write_lesson(ROOT, fam, rec, span, now)
-                print(f'  recorded {mem} -> {exp}')
+                exp, mem = write_lesson(vault, fam, rec, span, now)
+                print(f'  recorded PRIVATE edge -> state/vault/{mem} (not tracked by git)')
 
 
 if __name__ == '__main__':
