@@ -235,7 +235,8 @@ def backtest_xsection(aligned, lookback=72, round_trip_bps=ROUND_TRIP_BPS,
                 w = aligned[c][max(0, i - lookback):i]
                 side = (1 if sum(w) > 0 else -1) if w else 0
             if side != held[c]:
-                equity -= rt * (abs(side) + abs(held[c])) / 2   # close old + open new legs
+                # Each coin holds 1/N of the notional, so its costs are 1/N too.
+                equity -= rt * (abs(side) + abs(held[c])) / 2 / len(coins_)
                 trips += (side != 0)
                 held[c] = side
             if side != 0:
@@ -279,7 +280,9 @@ def walk_forward_xsection(cache_db, names, lookback=72, seed=0):
     null_best = max(null_runs) if null_runs else 0.0
     real['null_mean_apr'] = null_mean
     real['null_best_apr'] = null_best
-    real['edge'] = real['net_apr'] > 0 and real['net_apr'] > null_best
+    real['net_apr_hc'] = real['net_apr'] - RISK_HAIRCUT_APR
+    # Same bar as single-coin carry: beat cash after the haircut, and beat luck.
+    real['edge'] = real['net_apr_hc'] > CASH_APR and real['net_apr'] > null_best
     real['coins_used'] = coins_
     return real
 
@@ -383,6 +386,11 @@ def _selfcheck():
     signs = [[(1 if rng.random() < 0.5 else -1)] * 4000 for _ in range(2)]
     nxs = backtest_xsection({'A': pos, 'B': neg}, signs=signs)
     assert nxs['net_apr'] < xs['net_apr'], (nxs, xs)
+    # Diversifying over identical coins must not change the return (cost scaling).
+    flip = ([0.00003] * 500 + [-0.00003] * 500) * 2
+    one = backtest_xsection({'A': flip})['net_apr']
+    ten = backtest_xsection({str(k): flip for k in range(10)})['net_apr']
+    assert abs(one - ten) < 1e-9, (one, ten)
     print('carry self-check OK')
 
 
