@@ -14,10 +14,11 @@ import traceback
 from pathlib import Path
 
 if __package__:
-    from . import dashboard, evolve
+    from . import dashboard, discover, evolve
     from .research_cycle import PROTOCOL, fetch, step
 else:
     import dashboard
+    import discover
     import evolve
     from research_cycle import PROTOCOL, fetch, step
 
@@ -28,10 +29,13 @@ def tick(state_dir):
     protocol = json.loads(PROTOCOL.read_bytes())
     status = step(state_dir, protocol, *fetch())
     print(f"forward: {status['phase']} -- {status['next_step']}")
-    # Re-mine years of history across generations, and record a confirmed edge
-    # straight into the git-tracked memory ledger.
-    evolve.main(['--cycle-db', str(state_dir / 'cycle.sqlite3'),
-                 '--cache', str(state_dir / 'history.sqlite3'), '--write-lessons'])
+    # Re-mine years of history across generations (vol-regime family), and across
+    # all open archetypes, recording any confirmed edge straight into the memory
+    # ledger. Both are gated on every out-of-sample fold.
+    cache = str(state_dir / 'history.sqlite3')
+    cycle = str(state_dir / 'cycle.sqlite3')
+    evolve.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
+    discover.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
     dashboard.main()
 
 

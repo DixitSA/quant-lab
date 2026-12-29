@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / 'state' / 'status.json'
 LEDGER = ROOT / 'state' / 'evolution' / 'ledger.json'
+DISCOVERY = ROOT / 'state' / 'discovery' / 'ledger.json'
 MEMORY = ROOT / 'agents' / 'memory'
 
 
@@ -27,13 +28,16 @@ def line(label, value):
 def main():
     status = load(STATUS)
     ledger = load(LEDGER)
+    discovery = load(DISCOVERY)
     lessons = sorted(MEMORY.glob('*.json')) if MEMORY.is_dir() else []
 
-    # The edge gate: an out-of-sample-confirmed historical survivor, or the
-    # forward loop reaching paper-qualified monitoring.
+    # The edge gate: a historical survivor that cleared every out-of-sample fold,
+    # a multi-family discovery that beat the luck baseline, or the forward loop
+    # reaching paper-qualified monitoring.
     confirmed = (ledger or {}).get('confirmed') or []
     paper_qualified = bool(status and status.get('paper_qualified'))
-    edge = bool(confirmed) or paper_qualified
+    discovery_edge = bool(discovery and discovery.get('edge_above_luck'))
+    edge = bool(confirmed) or paper_qualified or discovery_edge
 
     print('=' * 62)
     if edge:
@@ -77,6 +81,19 @@ def main():
                   f"worst net ${rec['out_of_sample']['stressed_net_usd']:.2f}")
     else:
         print('  (no evolver ledger yet -- run scripts/evolve.py)')
+
+    print('\nMulti-family discovery (archetypes vs luck baseline):')
+    if discovery:
+        line('data source / span', f"{discovery.get('source')} / {discovery.get('span')}")
+        fams = discovery.get('families') or {}
+        for fam, r in fams.items():
+            print(f"    {fam:<22} tested {r.get('distinct'):>4}  IS-pass {r.get('in_sample_passes'):>3}  "
+                  f"confirmed {len(r.get('confirmed') or []):>2}")
+        line('real confirmed', discovery.get('real_confirmed'))
+        line('expected from luck (null)', discovery.get('null_confirmed'))
+        line('edge above luck?', discovery.get('edge_above_luck'))
+    else:
+        print('  (no discovery ledger yet -- run scripts/discover.py)')
 
     print(f'\nMemory ledger: {len(lessons)} verified lesson(s). '
           f"Latest: {lessons[-1].stem if lessons else 'none'}")
