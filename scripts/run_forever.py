@@ -36,7 +36,15 @@ def tick(state_dir):
     cycle = str(state_dir / 'cycle.sqlite3')
     evolve.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
     discover.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
-    dashboard.main()
+    edge = dashboard.main()
+    # Latch a loud, unmissable flag the moment an edge clears every gate.
+    alert = state_dir / 'ALERT.txt'
+    if edge:
+        alert.write_text(f'EDGE CANDIDATE PRESENT as of {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}. '
+                         'See state/last-tick.txt and the private state/vault/. Review before any capital.\n',
+                         encoding='utf-8')
+    elif alert.exists():
+        alert.unlink()
 
 
 def main():

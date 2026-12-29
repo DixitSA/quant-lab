@@ -99,6 +99,7 @@ def main():
           f"Latest: {lessons[-1].stem if lessons else 'none'}")
     print(f'\nRendered {datetime.now(UTC):%Y-%m-%d %H:%M UTC}. '
           'All results are simulated; no live authorization exists.')
+    return edge
 
 
 if __name__ == '__main__':
