@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'state'
+MIN_CARRY_BREADTH = 3    # liquid perps that must clear the bar together
 
 
 def load(path):
@@ -37,7 +38,7 @@ def _candidate(name, present, reasons, detail):
 
 
 def judge_carry(led):
-    """Carry is present when a LIQUID perp clears cash after the honest risk
+    """Carry is present when several LIQUID perps clear cash after the honest risk
     haircut, out-of-sample, inside the drawdown limit. ledger.ledger() already
     applied exactly that bar, so trust its `present` list; breadth across liquid
     perps is what upgrades it from fluke to structural."""
@@ -54,13 +55,14 @@ def judge_carry(led):
         reasons.append(f'{n} liquid perp(s) clear the bar: {", ".join(present)}')
         reasons.append(f'best {best["coin"]} {best["net_apr_hc"]:.1%} net-of-haircut APR '
                        f'(gross {best["gross_apr"]:.1%}, maxDD {best["max_dd"]:.1%})')
-        reasons.append('structural (broad across liquid perps)' if n >= 3
+        reasons.append('structural (broad across liquid perps)' if n >= MIN_CARRY_BREADTH
                        else 'thin breadth -- treat as single-name, not yet structural')
     xs = led.get('xsection')
     if xs:
         reasons.append(f'cross-sectional dispersion OOS {xs["net_apr"]:.1%} vs null_best '
                        f'{xs["null_best_apr"]:.1%} ({"edge" if xs.get("edge") else "no edge / costs dominate"})')
-    present_flag = n >= 1 or bool(xs and xs.get('edge'))
+    # Best-of-many coins will clear the bar by luck, so one or two is not enough.
+    present_flag = n >= MIN_CARRY_BREADTH or bool(xs and xs.get('edge'))
     return _candidate('funding-carry', present_flag, reasons,
                       {'present': present, 'count': n,
                        'xsection_edge': bool(xs and xs.get('edge')),
@@ -144,10 +146,12 @@ def _selfcheck():
     # Empty state: judge must find nothing present and must not crash.
     v = assess(Path('/nonexistent-judge-state'))
     assert v['present'] is False and v['present_sources'] == [], v
-    # Carry with a liquid winner -> present; discovery within luck -> not.
-    assert judge_carry({'present': ['BTC'], 'rows': [
-        {'coin': 'BTC', 'net_apr_hc': 0.05, 'gross_apr': 0.08, 'max_dd': 0.01}],
-        'risk_haircut_apr': 0.02, 'cash_apr': 0.045})['present'] is True
+    # One lucky coin -> not present; three liquid coins together -> present.
+    row = {'net_apr_hc': 0.05, 'gross_apr': 0.08, 'max_dd': 0.01}
+    for coins, want in ((['LINK'], False), (['BTC', 'ETH', 'LINK'], True)):
+        led = {'present': coins, 'rows': [{'coin': c, **row} for c in coins]}
+        assert judge_carry(led)['present'] is want, coins
+    # Discovery within luck -> not present; clear margin -> present.
     assert judge_discovery({'real_confirmed': 1, 'null_confirmed': 1})['present'] is False
     assert judge_discovery({'real_confirmed': 4, 'null_confirmed': 1})['present'] is True
     print('judge self-check OK')
