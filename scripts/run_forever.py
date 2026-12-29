@@ -14,12 +14,14 @@ import traceback
 from pathlib import Path
 
 if __package__:
-    from . import dashboard, discover, evolve
+    from . import carry, dashboard, discover, evolve, judge
     from .research_cycle import PROTOCOL, fetch, step
 else:
+    import carry
     import dashboard
     import discover
     import evolve
+    import judge
     from research_cycle import PROTOCOL, fetch, step
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,13 +38,25 @@ def tick(state_dir):
     cycle = str(state_dir / 'cycle.sqlite3')
     evolve.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
     discover.main(['--cycle-db', cycle, '--cache', cache, '--write-lessons'])
-    edge = dashboard.main()
-    # Latch a loud, unmissable flag the moment an edge clears every gate.
+    # Refresh the funding-carry ledger over the executable liquid universe
+    # (incremental fetch, cheap once the cache is warm). Network faults here
+    # must not sink the tick, so swallow and carry on with stale carry data.
+    try:
+        carry.main(['--cache', str(state_dir / 'funding.sqlite3'),
+                    '--out', str(state_dir / 'carry' / 'ledger.json'), '--liquid'])
+    except Exception:
+        traceback.print_exc()
+    dashboard.main()
+    # The judge -- not the dashboard -- is the sole authority on whether anything
+    # clears the user's bar. Latch a loud, unmissable flag only when it says so.
+    verdict = judge.main()
     alert = state_dir / 'ALERT.txt'
-    if edge:
-        alert.write_text(f'EDGE CANDIDATE PRESENT as of {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}. '
-                         'See state/last-tick.txt and the private state/vault/. Review before any capital.\n',
-                         encoding='utf-8')
+    if verdict['present']:
+        alert.write_text(
+            f'PRESENT as of {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}: '
+            f'{", ".join(verdict["present_sources"])}. '
+            'See state/judge.json, state/last-tick.txt and the private state/vault/. '
+            'Review before any capital.\n', encoding='utf-8')
     elif alert.exists():
         alert.unlink()
 

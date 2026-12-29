@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / 'state' / 'status.json'
 LEDGER = ROOT / 'state' / 'evolution' / 'ledger.json'
 DISCOVERY = ROOT / 'state' / 'discovery' / 'ledger.json'
+CARRY = ROOT / 'state' / 'carry' / 'ledger.json'
+VERDICT = ROOT / 'state' / 'judge.json'
 MEMORY = ROOT / 'agents' / 'memory'
 
 
@@ -29,21 +31,21 @@ def main():
     status = load(STATUS)
     ledger = load(LEDGER)
     discovery = load(DISCOVERY)
+    carry = load(CARRY)
+    verdict = load(VERDICT)
     lessons = sorted(MEMORY.glob('*.json')) if MEMORY.is_dir() else []
 
-    # The edge gate: a historical survivor that cleared every out-of-sample fold,
-    # a multi-family discovery that beat the luck baseline, or the forward loop
-    # reaching paper-qualified monitoring.
+    # The judge (scripts/judge.py) is the sole authority on whether anything
+    # clears the user's bar; the dashboard just reports its verdict.
     confirmed = (ledger or {}).get('confirmed') or []
-    paper_qualified = bool(status and status.get('paper_qualified'))
-    discovery_edge = bool(discovery and discovery.get('edge_above_luck'))
-    edge = bool(confirmed) or paper_qualified or discovery_edge
+    edge = bool(verdict and verdict.get('present'))
 
     print('=' * 62)
     if edge:
-        print('  ** EDGE CANDIDATE PRESENT -- review before any capital **')
+        print('  ** PRESENT: ' + ', '.join(verdict['present_sources']) +
+              ' -- review before any capital **')
     else:
-        print('  STATUS: no edge yet. Testing continues hands-off.')
+        print('  STATUS: nothing clears the bar yet. Testing continues hands-off.')
     print('=' * 62)
 
     print('\nForward loop (prospective, no lookahead):')
@@ -94,6 +96,18 @@ def main():
         line('edge above luck?', discovery.get('edge_above_luck'))
     else:
         print('  (no discovery ledger yet -- run scripts/discover.py)')
+
+    print('\nFunding carry (delta-neutral, structural premium):')
+    if carry:
+        line('coins scanned (liquid)', f"{carry.get('scanned')} ({carry.get('liquid_scanned')})")
+        line('cash bar / risk haircut', f"{carry.get('cash_apr'):.1%} / {carry.get('risk_haircut_apr'):.1%}")
+        for r in sorted(carry.get('rows') or [], key=lambda r: r.get('net_apr_hc', 0), reverse=True)[:6]:
+            flag = '*' if r['coin'] in (carry.get('present') or []) else ' '
+            print(f"    {flag} {r['coin']:<6} net {r['net_apr']:>6.1%}  afterHC {r['net_apr_hc']:>6.1%}  "
+                  f"gross {r['gross_apr']:>6.1%}  maxDD {r['max_dd']:>5.1%}")
+        line('clears honest bar (liquid)', f"{carry.get('present_count')} -> {', '.join(carry.get('present') or []) or 'none'}")
+    else:
+        print('  (no carry ledger yet -- run scripts/carry.py)')
 
     print(f'\nMemory ledger: {len(lessons)} verified lesson(s). '
           f"Latest: {lessons[-1].stem if lessons else 'none'}")
