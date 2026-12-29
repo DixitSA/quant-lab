@@ -28,9 +28,10 @@ def tick(state_dir):
     protocol = json.loads(PROTOCOL.read_bytes())
     status = step(state_dir, protocol, *fetch())
     print(f"forward: {status['phase']} -- {status['next_step']}")
-    # Re-mine history on the freshly extended candle set, and record a confirmed
-    # edge straight into the git-tracked memory ledger.
-    evolve.main(['--db', str(state_dir / 'cycle.sqlite3'), '--write-lessons'])
+    # Re-mine years of history across generations, and record a confirmed edge
+    # straight into the git-tracked memory ledger.
+    evolve.main(['--cycle-db', str(state_dir / 'cycle.sqlite3'),
+                 '--cache', str(state_dir / 'history.sqlite3'), '--write-lessons'])
     dashboard.main()
 
 

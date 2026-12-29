@@ -60,16 +60,21 @@ def main():
     if ledger:
         hist = ledger.get('history') or []
         last = hist[-1] if hist else {}
-        line('distinct strategies tested', ledger.get('distinct_tested'))
+        line('data source / span', f"{ledger.get('source')} / {ledger.get('span')}")
+        line('candles / folds', f"{ledger.get('total_candles')} / {ledger.get('folds')} "
+                                 f"({ledger.get('holdout_folds')} holdout)")
+        line('distinct strategies tested', f"{ledger.get('distinct_tested')} "
+                                           f"({ledger.get('restarts')} widening restarts)")
         line('generations run', len(hist))
         line('repeats skipped (last gen)', last.get('skipped_as_repeat'))
         line('in-sample passes', last.get('in_sample_passes_total'))
         line('best in-sample net $', last.get('best_in_sample_net_usd'))
-        line('out-of-sample confirmed', len(confirmed))
+        line('confirmed (every fold)', len(confirmed))
         for rec in confirmed:
             c = rec['candidate']
             print(f"    -> {c['rule']} e{c['entry_ratio']}/x{c['exit_ratio']}/{c['hold_hours']}h "
-                  f"OOS net ${rec['out_of_sample']['stressed_net_usd']:.2f}")
+                  f"{rec.get('folds_passed')}/{rec.get('folds_total')} folds, "
+                  f"worst net ${rec['out_of_sample']['stressed_net_usd']:.2f}")
     else:
         print('  (no evolver ledger yet -- run scripts/evolve.py)')
 
