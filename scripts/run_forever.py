@@ -1,0 +1,54 @@
+"""Hands-off driver: on each tick, collect fresh closed candles, advance the
+frozen forward research stage, re-mine history across generations, and refresh
+the dashboard. Loops until stopped. Only an out-of-sample-confirmed survivor or
+a paper-qualified cohort should ever call for your attention.
+
+ponytail: a simple in-process loop. The production path on the Ubuntu host is
+the existing systemd timers under deploy/; use those for real unattended runs.
+"""
+
+import argparse
+import json
+import time
+import traceback
+from pathlib import Path
+
+if __package__:
+    from . import dashboard, evolve
+    from .research_cycle import PROTOCOL, fetch, step
+else:
+    import dashboard
+    import evolve
+    from research_cycle import PROTOCOL, fetch, step
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def tick(state_dir):
+    protocol = json.loads(PROTOCOL.read_bytes())
+    status = step(state_dir, protocol, *fetch())
+    print(f"forward: {status['phase']} -- {status['next_step']}")
+    # Re-mine history on the freshly extended candle set, and record a confirmed
+    # edge straight into the git-tracked memory ledger.
+    evolve.main(['--db', str(state_dir / 'cycle.sqlite3'), '--write-lessons'])
+    dashboard.main()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--state-dir', type=Path, default=ROOT / 'state')
+    parser.add_argument('--interval', type=int, default=3600, help='seconds between ticks')
+    parser.add_argument('--once', action='store_true', help='run a single tick and exit')
+    args = parser.parse_args()
+    while True:
+        try:
+            tick(args.state_dir)
+        except Exception:  # keep the lab alive across transient data/network faults
+            traceback.print_exc()
+        if args.once:
+            break
+        time.sleep(args.interval)
+
+
+if __name__ == '__main__':
+    main()
